@@ -8,6 +8,10 @@ No backend. No agents. No real malware. Everything runs in the browser and persi
 
 ![Aegis SOC](https://img.shields.io/badge/status-simulation-d79a3b) ![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black) ![React](https://img.shields.io/badge/React-19.3-61dafb) ![License](https://img.shields.io/badge/license-training%20demo-7e9d83)
 
+![Aegis SOC Command Center](public/readme-command-center.png)
+
+*Command Center — shift state, alert volume, SLA pressure, academy progress, and live detections.*
+
 ---
 
 ## Quick start
@@ -138,6 +142,7 @@ Open **http://localhost:3010** and sign in with any analyst profile. The passwor
 - `public/threat-pack-showcase.png` — double-extortion ransomware, AI-agent data exposure, and their shadow replays.
 - `public/assessment-showcase.png` — readiness assessment, scenario confidence, results, and readiness on the path.
 - `public/adaptive-drill-showcase.png` — next best action, drill brief, instant feedback, and drill results with skill coverage.
+- `public/readme-command-center.png` — Command Center hero shot used at the top of this README.
 - `public/guide-showcase.png` — Demo Analyst invitation, guided path, screen reference, mobile guide.
 - `public/feature-showcase.png` — sandbox detonation, attack graph, live response shell, mobile report.
 - `public/design-before-after.png` — visual before/after from the design review.
