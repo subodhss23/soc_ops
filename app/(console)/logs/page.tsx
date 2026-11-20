@@ -22,7 +22,7 @@ import { SOURCE_LABEL } from "@/lib/format";
 import { formatDateTime } from "@/lib/format";
 import type { LogSource, SecurityEvent, Severity } from "@/lib/types";
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = 20;
 
 export default function LogsPage() {
   const router = useRouter();

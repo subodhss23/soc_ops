@@ -694,6 +694,40 @@ export function ToastHost() {
 /*  Misc                                                                     */
 /* -------------------------------------------------------------------------- */
 
+export function Pagination({
+  page,
+  pages,
+  onPage,
+}: {
+  page: number;
+  pages: number;
+  onPage: (page: number) => void;
+}) {
+  if (pages <= 1) return null;
+  const visible = Math.min(6, pages);
+  const first = page < 3 ? 0 : Math.min(page - 2, pages - visible);
+  return (
+    <div className="pagination" role="navigation" aria-label="Pagination">
+      <button type="button" onClick={() => onPage(Math.max(0, page - 1))} disabled={page === 0} aria-label="Previous page">‹</button>
+      {Array.from({ length: visible }, (_, index) => {
+        const target = first + index;
+        return (
+          <button
+            key={target}
+            type="button"
+            className={target === page ? "active" : ""}
+            onClick={() => onPage(target)}
+            aria-current={target === page ? "page" : undefined}
+          >
+            {target + 1}
+          </button>
+        );
+      })}
+      <button type="button" onClick={() => onPage(Math.min(pages - 1, page + 1))} disabled={page >= pages - 1} aria-label="Next page">›</button>
+    </div>
+  );
+}
+
 export function TimeBadge({ iso }: { iso: string }) {
   return <span className="mono tiny faint">{formatDateTime(iso)}</span>;
 }

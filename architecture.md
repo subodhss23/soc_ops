@@ -252,10 +252,17 @@ The learning platform is a client-side layer over the existing simulation action
 ```
 lib/learning.ts                 paths, missions, steps, skills, tool mappings
 lib/lessons.ts                  guided lessons, shadow replay frames, retrieval questions
+lib/assessment.ts               assessment questions, scoring, readiness, calibration
+lib/adaptive.ts                 skill gaps, next-best-action selection
+lib/drill.ts                    drill question bank, weighted selection, scoring
+lib/pagination.ts               shared 20-row pagination hook
+lib/portfolio.ts                Markdown portfolio and browser download
 components/mission-dock.tsx     persistent current-mission bar
 app/(console)/learn/page.tsx    onboarding, Mission Control, path, skills, portfolio
 app/(console)/learn/lessons/[id]/page.tsx   guided lesson + retrieval check
 app/(console)/learn/replays/[id]/page.tsx   shadow replay player + pause points
+app/(console)/learn/assessment/page.tsx     no-hint readiness assessment + results
+app/(console)/learn/drill/page.tsx          weighted rapid drill + instant feedback + results
 lib/store.ts                    learning state + validation from record() keys
 ```
 
@@ -277,6 +284,8 @@ interface LearningState {
   completedReplays: string[];
   lessonAnswers: Record<string, string>;
   replayAnswers: Record<string, string>;
+  assessmentResults: AssessmentResult[];
+  drillResults: DrillResult[];
   skills: Record<string, number>;
   hintsUsed: number;
   startedAt: string;
@@ -299,6 +308,29 @@ This makes mission validation evidence-based. Page visits and self-report do not
 - `/learn` is the default post-login destination for learners.
 - `/dashboard` remains the free-play command center.
 - The Mission Dock is mounted in the console shell, not in individual pages, so it survives navigation.
+
+**Pagination**
+
+- `usePagination(total, resetKey)` returns page state, page count, and the visible range.
+- `Pagination` in `components/ui.tsx` renders numbered pages with previous/next and hides itself for a single page.
+- Pages slice their filtered rows with `start`/`end`; filter changes pass a composed reset key.
+- Page size is 20 everywhere, including alerts, endpoints, logs, network, email, identity, vulnerabilities, intel, detections, incidents, and hunt.
+
+**Adaptive path and drills**
+
+- `skillGaps` combines evidence deficit with missed assessment questions and the assessment's weakest skill.
+- `nextBestAction` chooses continue → first mission → stale assessment → weakest-skill concept → replay → next mission → mixed drill, respecting the time budget.
+- Drill selection walks skills in gap order and rotates through each skill's question pool by attempt count.
+- Drills score locally, add up to one evidence point per skill with a correct answer, and persist in `learning.drillResults`.
+- The question set is frozen per attempt so the review always matches what was answered.
+
+**Assessment and portfolio**
+
+- Assessment questions are scenario decisions with one correct option and a confidence rating.
+- Scoring produces a skill breakdown, calibration label, readiness label, and weakest skill.
+- Results persist in `learning.assessmentResults` and appear in the portfolio.
+- Portfolio export is a pure Markdown builder; the browser download uses a Blob and an anchor.
+- No server is required.
 
 **Guided lessons and shadow replays**
 

@@ -11,6 +11,7 @@ import {
   KV,
   PageHeader,
   Panel,
+  Pagination,
   RiskBar,
   Search,
   SimTime,
@@ -24,6 +25,7 @@ import {
   revokeSessions,
   useSoc,
 } from "@/lib/store";
+import { usePagination } from "@/lib/pagination";
 import type { SignIn, User } from "@/lib/types";
 import { formatDateTime } from "@/lib/format";
 
@@ -65,6 +67,8 @@ export default function IdentityPage() {
   }, [users, search, signinResult]);
 
   const risky = users.filter((u) => u.riskScore >= 60).sort((a, b) => b.riskScore - a.riskScore);
+  const usersPager = usePagination(filteredUsers.length, `${search}|${risk}|${mfa}`);
+  const signinsPager = usePagination(signIns.length, `${search}|${signinResult}`);
 
   return (
     <>
@@ -117,7 +121,7 @@ export default function IdentityPage() {
                 <table className="data">
                   <thead><tr><th>User</th><th>Department</th><th>Title</th><th>MFA</th><th>Risk</th><th>Last sign-in</th><th>Status</th></tr></thead>
                   <tbody>
-                    {filteredUsers.map((user) => (
+                    {filteredUsers.slice(usersPager.start, usersPager.end).map((user) => (
                       <tr key={user.id} className="clickable" onClick={() => setSelectedId(user.id)}>
                         <td><div className="row" style={{ gap: 7 }}><span className="mini-avatar">{user.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}</span><div><div className="table-title">{user.name}</div><div className="mono tiny faint">{user.id} · {user.email}</div></div></div></td>
                         <td className="mono-cell">{user.department}<div className="tiny faint">{user.siteName}</div></td>
@@ -131,13 +135,17 @@ export default function IdentityPage() {
                   </tbody>
                 </table>
                 {filteredUsers.length === 0 ? <EmptyState icon="users" title="No identities match" sub="Clear the search or risk filter." /> : null}
+                <div className="table-footer">
+                  <span>{filteredUsers.length} identities · showing {filteredUsers.length === 0 ? 0 : usersPager.start + 1}–{usersPager.end}</span>
+                  <Pagination page={usersPager.page} pages={usersPager.pages} onPage={usersPager.setPage} />
+                </div>
               </div>
             ) : (
               <div className="table-wrap">
                 <table className="data compact">
                   <thead><tr><th>Time</th><th>User</th><th>Application</th><th>IP / geo</th><th>MFA</th><th>Risk</th><th>Result</th></tr></thead>
                   <tbody>
-                    {signIns.slice(0, 80).map((signIn) => (
+                    {signIns.slice(signinsPager.start, signinsPager.end).map((signIn) => (
                       <tr key={signIn.id} className="clickable" onClick={() => setSelectedId(signIn.user.id)}>
                         <td className="mono-cell nowrap">{formatDateTime(signIn.timestamp)}</td>
                         <td className="mono-cell">{signIn.userName}</td>
@@ -150,6 +158,11 @@ export default function IdentityPage() {
                     ))}
                   </tbody>
                 </table>
+                {signIns.length === 0 ? <EmptyState icon="fingerprint" title="No sign-ins match" sub="Clear the search or result filter." /> : null}
+                <div className="table-footer">
+                  <span>{signIns.length} sign-ins · showing {signIns.length === 0 ? 0 : signinsPager.start + 1}–{signinsPager.end}</span>
+                  <Pagination page={signinsPager.page} pages={signinsPager.pages} onPage={signinsPager.setPage} />
+                </div>
               </div>
             )}
           </div>

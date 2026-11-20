@@ -121,6 +121,14 @@ export const GUIDE_SCREENS: Record<string, GuideScreen> = {
     purpose: "The learning home: choose a path, get an assigned mission, and see evidence of what you can do.",
     controls: [
       {
+        id: "next",
+        label: "Next best action",
+        kind: "Panel",
+        what: "The single highest-value next step, chosen from your evidence, assessment, and time budget.",
+        how: "Read the reason line. If it says continue, finish the open mission. If it names a skill, that is the gap to practice. Use Quick drill for a five-minute alternative.",
+        target: '[data-guide="learn-next"], [data-guide="learn-mission"]',
+      },
+      {
         id: "role",
         label: "Target role",
         kind: "Input",
@@ -202,6 +210,31 @@ export const GUIDE_SCREENS: Record<string, GuideScreen> = {
       },
     ],
     tip: "If a learner is unsure where to go, return to Learning Path and press Continue. The dock will take them to the exact next step.",
+  },
+
+  "/learn/assessment": {
+    key: "/learn/assessment",
+    title: "Readiness assessment",
+    routeLabel: "No-hint evaluation",
+    purpose: "Prove decision quality without step guidance, and check confidence calibration.",
+    controls: [
+      { id: "intro", label: "Assessment brief", kind: "Panel", what: "The rules, question count, and what the assessment measures.", how: "Assessment mode has no hints, no checklist, and no feedback until the end.", target: '[data-guide="assessment-intro"]' },
+      { id: "question", label: "Scenario question", kind: "Input", what: "One decision with four options and a confidence rating.", how: "Choose the answer you can defend, then rate confidence before moving on.", target: '[data-guide="assessment-question"]' },
+      { id: "result", label: "Result and calibration", kind: "Panel", what: "Score, readiness label, skill breakdown, and confidence calibration.", how: "Use the weakest skill and calibration gap to choose the next mission or lesson.", target: '[data-guide="assessment-result"]' },
+    ],
+    tip: "Do not help. The point is to see what the learner can do without the guide.",
+  },
+
+  "/learn/drill": {
+    key: "/learn/drill",
+    title: "Skill drill",
+    routeLabel: "Rapid practice",
+    purpose: "Practice the weakest skill with instant feedback and five short decisions.",
+    controls: [
+      { id: "intro", label: "Drill brief", kind: "Panel", what: "Today's focus skills and what the drill changes.", how: "Drills add evidence and never change your assessment score.", target: '[data-guide="drill-intro"]' },
+      { id: "question", label: "Drill question", kind: "Input", what: "One scenario with immediate feedback after you answer.", how: "Answer, read the explanation, then move on. The next set weights your weakest skill.", target: '[data-guide="drill-intro"]' },
+    ],
+    tip: "If you get one wrong, read the explanation before clicking next. The point is recall, not speed.",
   },
 
   "/learn/lesson": {
@@ -1394,6 +1427,8 @@ export function guideScreenFor(pathname: string): GuideScreen {
   if (pathname.startsWith("/endpoints/")) return GUIDE_SCREENS["/endpoints/detail"];
   if (pathname.startsWith("/processes/")) return GUIDE_SCREENS["/processes"];
   if (pathname === "/learn") return GUIDE_SCREENS["/learn"];
+  if (pathname === "/learn/assessment") return GUIDE_SCREENS["/learn/assessment"];
+  if (pathname === "/learn/drill") return GUIDE_SCREENS["/learn/drill"];
   if (pathname.startsWith("/learn/lessons/")) return GUIDE_SCREENS["/learn/lesson"];
   if (pathname.startsWith("/learn/replays/")) return GUIDE_SCREENS["/learn/replay"];
   if (pathname.startsWith("/academy/")) return GUIDE_SCREENS["/academy/day"];

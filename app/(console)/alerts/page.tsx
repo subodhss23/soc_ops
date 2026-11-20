@@ -39,7 +39,7 @@ const VIEWS: Array<{ id: View; label: string; icon: React.ComponentProps<typeof 
   { id: "all", label: "Everything", icon: "layers" },
 ];
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 20;
 
 export default function AlertsPage() {
   const alerts = useSoc((s) => s.alerts);

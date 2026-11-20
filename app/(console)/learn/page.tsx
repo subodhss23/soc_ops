@@ -26,12 +26,41 @@ import {
   skillPercent,
 } from "@/lib/learning";
 import { lessonsForPath, nextLesson, nextReplay, replaysForPath } from "@/lib/lessons";
+import { readinessScore } from "@/lib/assessment";
+import { nextBestAction } from "@/lib/adaptive";
+import { SkillRadar } from "@/components/charts";
+import { downloadPortfolio } from "@/lib/portfolio";
+import { RadialScore } from "@/components/charts";
 import type {
   LearningExperience,
   LearningMode,
   LearningPathId,
   LearningTimeBudget,
 } from "@/lib/types";
+
+const SKILL_SHORT: Record<string, string> = {
+  triage: "Triage",
+  evidence: "Evidence",
+  process: "Process",
+  containment: "Contain",
+  documentation: "Notes",
+  hunting: "Hunt",
+  investigation: "Investigate",
+  "detection-engineering": "Detection",
+  soar: "SOAR",
+  identity: "Identity",
+  "incident-command": "Command",
+  communication: "Briefing",
+  cloud: "Cloud",
+};
+
+const ACTION_ICON: Record<string, "play" | "book" | "eye" | "target" | "zap"> = {
+  mission: "play",
+  lesson: "book",
+  replay: "eye",
+  assessment: "target",
+  drill: "zap",
+};
 
 const EXPERIENCE_OPTIONS: Array<{ id: LearningExperience; title: string; sub: string }> = [
   { id: "none", title: "I have never used a SOC platform", sub: "Start with full guidance and plain-language context." },
@@ -72,6 +101,9 @@ export default function LearnPage() {
   const completedReplays = replays.filter((replay) => learning.completedReplays.includes(replay.id)).length;
   const nextLessonItem = nextLesson(learning.pathId, learning.completedLessons);
   const nextReplayItem = nextReplay(learning.pathId, learning.completedReplays);
+  const readiness = readinessScore(learning, pathSkills);
+  const latestAssessment = learning.assessmentResults?.[0];
+  const nextAction = nextBestAction(learning);
 
   function enroll() {
     completeLearningOnboarding({ pathId, experience, timeBudget });
@@ -92,7 +124,12 @@ export default function LearnPage() {
           eyebrow={<><span className="sim-dot" /> Learning Path · Start here</>}
           title="Your first SOC shift starts here."
           sub="No prior console experience required. Pick a goal, tell us where you are starting, and we will give you the first task — with a guide beside you."
-          actions={<LinkBtn href="/dashboard" variant="subtle" icon="grid">Open console</LinkBtn>}
+          actions={
+          <>
+            <Btn variant="subtle" icon="download" onClick={() => downloadPortfolio(profile, learning)}>Export portfolio</Btn>
+            <LinkBtn href="/dashboard" variant="subtle" icon="grid">Open console</LinkBtn>
+          </>
+        }
         />
 
         <div className="onboarding-grid">
@@ -187,6 +224,8 @@ export default function LearnPage() {
   const activeMission = learning.activeMissionId ? MISSIONS.find((mission) => mission.id === learning.activeMissionId) : undefined;
   const focusMission = activeMission ?? next;
   const completedInPath = missions.filter((mission) => learning.completedMissions.includes(mission.id)).length;
+  // Do not repeat the mission card's own CTA as a separate "next best action".
+  const showNextAction = nextAction.kind !== "mission" || nextAction.missionId !== focusMission?.id;
 
   return (
     <>
@@ -194,7 +233,12 @@ export default function LearnPage() {
         eyebrow={<><span className="sim-dot" /> Learning Path · {path.role}</>}
         title={path.title}
         sub={path.promise}
-        actions={<LinkBtn href="/dashboard" variant="subtle" icon="grid">Open console</LinkBtn>}
+        actions={
+          <>
+            <Btn variant="subtle" icon="download" onClick={() => downloadPortfolio(profile, learning)}>Export portfolio</Btn>
+            <LinkBtn href="/dashboard" variant="subtle" icon="grid">Open console</LinkBtn>
+          </>
+        }
       />
 
       <div className="learn-stats">
@@ -205,6 +249,29 @@ export default function LearnPage() {
         <div><span className="mono tiny faint">MODE</span><strong>{learning.mode}</strong></div>
         <div><span className="mono tiny faint">TIME TODAY</span><strong>{learning.timeBudget === "10" ? "10 minutes" : learning.timeBudget === "30" ? "30 minutes" : "Full shift"}</strong></div>
       </div>
+
+      {showNextAction ? (
+        <section className={`panel next-action ${nextAction.urgency}`} data-guide="learn-next">
+          <div className="next-action-icon"><Icon name={ACTION_ICON[nextAction.kind]} size={16} /></div>
+          <div className="next-action-body">
+            <div className="next-action-kicker">
+              <span>Next best action</span>
+              <span className="next-action-sep">·</span>
+              <span>{nextAction.minutes} min</span>
+              {nextAction.skill ? <span className="next-action-skill">{SKILLS[nextAction.skill]?.label ?? nextAction.skill}</span> : null}
+            </div>
+            <h3>{nextAction.title}</h3>
+            <p>{nextAction.reason}</p>
+          </div>
+          <div className="next-action-actions">
+            {nextAction.kind === "mission" && nextAction.missionId ? (
+              <Btn variant="primary" icon="play" onClick={() => beginMission(nextAction.missionId!)}>{nextAction.actionLabel}</Btn>
+            ) : (
+              <LinkBtn href={nextAction.href ?? "/learn/drill"} variant="primary" icon={ACTION_ICON[nextAction.kind]}>{nextAction.actionLabel}</LinkBtn>
+            )}
+          </div>
+        </section>
+      ) : null}
 
       <div className="learn-layout">
         <div className="stack">
@@ -392,6 +459,43 @@ export default function LearnPage() {
         </div>
 
         <div className="stack">
+          <Panel title="Readiness check" sub="Assessment plus evidence, not activity" icon="target">
+            <div className="readiness-row">
+              <RadialScore value={readiness} size={82} thickness={8} color={readiness >= 70 ? "var(--accent-2)" : "var(--accent)"} label={`${readiness}`} sub="ready" />
+              <div>
+                <div className="mono tiny faint">{latestAssessment ? "LATEST ASSESSMENT" : "ESTIMATED FROM PRACTICE"}</div>
+                <div className="small strong">{latestAssessment?.readiness ?? "Assessment not taken"}</div>
+                <div className="tiny faint" style={{ marginTop: 3 }}>
+                  {latestAssessment ? `${latestAssessment.score}% · ${latestAssessment.calibration}` : "8 scenario questions · no hints"}
+                </div>
+              </div>
+            </div>
+            <div className="divider" />
+            <div className="row between">
+              <span className="tiny faint">Weakest skill</span>
+              <span className="small">{latestAssessment ? (latestAssessment.weakestSkill ? SKILLS[latestAssessment.weakestSkill]?.label ?? latestAssessment.weakestSkill : "All assessed skills covered") : "Take the assessment"}</span>
+            </div>
+            <LinkBtn href="/learn/assessment" size="sm" variant="subtle" icon="target" className="block mt-8">
+              {latestAssessment ? "Retake assessment" : "Take readiness assessment"}
+            </LinkBtn>
+          </Panel>
+
+          <Panel title="Skill radar" sub="Coverage across this path, not a score" icon="chart">
+            <div className="skill-radar-wrap">
+              <SkillRadar
+                items={pathSkills.map((skill) => ({
+                  label: SKILL_SHORT[skill] ?? SKILLS[skill]?.label ?? skill,
+                  value: skillPercent(learning.skills[skill] ?? 0),
+                }))}
+              />
+            </div>
+            <div className="divider" />
+            <div className="row between">
+              <span className="tiny faint">Shape shows gaps, not talent.</span>
+              <Link href="/learn/drill" className="mono tiny" style={{ color: "var(--accent)" }}>Drill the gap →</Link>
+            </div>
+          </Panel>
+
           <Panel title="Skill evidence" sub="Built from missions you actually complete" icon="gauge" guide="learn-skills">
             <div className="stack-sm">
               {pathSkills.map((skill) => {
@@ -520,6 +624,25 @@ export default function LearnPage() {
                 </div>
               )}
             </div>
+          </Panel>
+
+          <Panel title="Skill drills" sub={`${(learning.drillResults ?? []).length} completed · instant feedback`} icon="zap" flush>
+            {(learning.drillResults ?? []).length === 0 ? (
+              <div style={{ padding: 12 }}>
+                <div className="small faint" style={{ marginBottom: 8 }}>Drills are the fastest way to fix one weak skill. Five questions, five minutes.</div>
+                <LinkBtn href="/learn/drill" size="sm" variant="subtle" icon="zap">Start first drill</LinkBtn>
+              </div>
+            ) : (
+              <div className="assessment-history">
+                {(learning.drillResults ?? []).slice(0, 4).map((drill) => (
+                  <div key={drill.id} className="assessment-history-row">
+                    <span className="mono tiny faint">{new Date(drill.completedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                    <span className="grow small">{drill.correct}/{drill.total} correct</span>
+                    <span className="mono small">{drill.score}%</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </Panel>
 
           <InfoBox tone="warn" icon="info">

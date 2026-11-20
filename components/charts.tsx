@@ -285,9 +285,9 @@ export function RadialScore({
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(126,180,200,0.1)" strokeWidth={thickness} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={thickness} strokeDasharray={`${filled} ${c - filled}`} strokeLinecap="round" />
       </svg>
-      <div className="score-ring-label" style={{ flexDirection: "column", gap: 1 }}>
-        <span style={{ fontSize: size > 100 ? 22 : 17 }}>{label ?? Math.round(value)}</span>
-        {sub ? <span style={{ fontFamily: "var(--mono)", fontSize: 6.5, letterSpacing: "0.08em", color: "var(--faint)", textTransform: "uppercase" }}>{sub}</span> : null}
+      <div className="score-ring-label">
+        <span className="score-ring-value" style={{ fontSize: size > 110 ? 24 : size > 90 ? 20 : size > 78 ? 17 : 15 }}>{label ?? Math.round(value)}</span>
+        {sub ? <span className="score-ring-sub">{sub}</span> : null}
       </div>
     </div>
   );
@@ -351,5 +351,86 @@ export function MiniBarRow({
         </div>
       ))}
     </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Skill radar                                                               */
+/* -------------------------------------------------------------------------- */
+
+export function SkillRadar({
+  items,
+  size = 240,
+  color = "var(--accent)",
+  targetColor = "var(--line-strong)",
+}: {
+  items: Array<{ label: string; value: number }>;
+  size?: number;
+  color?: string;
+  targetColor?: string;
+}) {
+  const count = items.length;
+  if (count < 3) return null;
+  const cx = size / 2;
+  const cy = size / 2;
+  const radius = size / 2 - 38;
+  const angleFor = (index: number) => (Math.PI * 2 * index) / count - Math.PI / 2;
+  const pointFor = (index: number, ratio: number) => {
+    const angle = angleFor(index);
+    return [cx + Math.cos(angle) * radius * ratio, cy + Math.sin(angle) * radius * ratio] as const;
+  };
+  const polygon = (ratio: number) =>
+    items.map((_, index) => pointFor(index, ratio).map((value) => value.toFixed(1)).join(",")).join(" ");
+  const dataPoints = items.map((item, index) => {
+    const ratio = Math.max(0.04, Math.min(1, item.value / 100));
+    return pointFor(index, ratio);
+  });
+  const dataPolygon = dataPoints.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const labelPoint = (index: number) => {
+    const angle = angleFor(index);
+    const lx = cx + Math.cos(angle) * (radius + 22);
+    const ly = cy + Math.sin(angle) * (radius + 22);
+    const anchor: "middle" | "start" | "end" = Math.abs(Math.cos(angle)) < 0.3 ? "middle" : Math.cos(angle) > 0 ? "start" : "end";
+    return { lx, ly, anchor };
+  };
+
+  return (
+    <svg width="100%" height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Skill coverage radar">
+      {[0.25, 0.5, 0.75, 1].map((ratio) => (
+        <polygon
+          key={ratio}
+          points={polygon(ratio)}
+          fill="none"
+          stroke={ratio === 1 ? targetColor : "var(--line)"}
+          strokeWidth={ratio === 1 ? 1.1 : 0.7}
+          opacity={ratio === 1 ? 0.9 : 0.55}
+        />
+      ))}
+      {items.map((item, index) => {
+        const [x, y] = pointFor(index, 1);
+        return <line key={item.label} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--line)" strokeWidth={0.7} opacity={0.5} />;
+      })}
+      <polygon points={dataPolygon} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={1.6} strokeLinejoin="round" />
+      {dataPoints.map(([x, y], index) => (
+        <circle key={`dot-${items[index].label}`} cx={x} cy={y} r={2.4} fill={color} />
+      ))}
+      {items.map((item, index) => {
+        const { lx, ly, anchor } = labelPoint(index);
+        return (
+          <text
+            key={`label-${item.label}`}
+            x={lx}
+            y={ly}
+            textAnchor={anchor}
+            dominantBaseline="middle"
+            fill="var(--faint)"
+            fontSize={8.5}
+            fontFamily="var(--mono)"
+          >
+            {item.label}
+          </text>
+        );
+      })}
+    </svg>
   );
 }

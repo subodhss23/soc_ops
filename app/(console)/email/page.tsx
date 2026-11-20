@@ -12,8 +12,10 @@ import {
   KV,
   PageHeader,
   Panel,
+  Pagination,
   Search,
 } from "@/components/ui";
+import { usePagination } from "@/lib/pagination";
 import { HashChip } from "@/components/entities";
 import { Icon } from "@/components/icons";
 import { MiniBarRow } from "@/components/charts";
@@ -42,6 +44,8 @@ export default function EmailPage() {
       return true;
     }).sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
   }, [emails, search, verdict, action]);
+
+  const pager = usePagination(filtered.length, `${search}|${verdict}|${action}`);
 
   return (
     <>
@@ -78,7 +82,7 @@ export default function EmailPage() {
             <table className="data">
               <thead><tr><th>Subject</th><th>Sender</th><th>Recipient</th><th>Verdict</th><th>Action</th><th>Attach</th><th className="num">Clicks</th><th>Received</th></tr></thead>
               <tbody>
-                {filtered.map((email) => (
+                {filtered.slice(pager.start, pager.end).map((email) => (
                   <tr key={email.id} className="clickable" onClick={() => setSelectedId(email.id)}>
                     <td><div className="table-title truncate" style={{ maxWidth: 330 }}>{email.subject}</div><div className="mono tiny faint">{email.id}</div></td>
                     <td className="mono-cell">{email.sender}</td>
@@ -94,7 +98,13 @@ export default function EmailPage() {
             </table>
             {filtered.length === 0 ? <EmptyState icon="mail" title="No messages match" sub="Clear the filters or review the full trace." /> : null}
           </div>
-          <div className="table-footer"><span>{filtered.length} messages · {filtered.reduce((sum, e) => sum + e.clicks, 0)} clicks</span><span className="mono">M365 · PROOFPOINT</span></div>
+          <div className="table-footer">
+            <span>{filtered.length} messages · showing {filtered.length === 0 ? 0 : pager.start + 1}–{pager.end} · {filtered.reduce((sum, e) => sum + e.clicks, 0)} clicks</span>
+            <div className="row" style={{ gap: 10 }}>
+              <Pagination page={pager.page} pages={pager.pages} onPage={pager.setPage} />
+              <span className="mono">M365 · PROOFPOINT</span>
+            </div>
+          </div>
         </div>
 
         <div className="stack">

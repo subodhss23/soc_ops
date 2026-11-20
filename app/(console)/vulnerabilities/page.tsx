@@ -12,6 +12,7 @@ import {
   KV,
   PageHeader,
   Panel,
+  Pagination,
   ProgressBar,
   Search,
   SeverityChip,
@@ -25,6 +26,7 @@ import {
   patchVulnerability,
   useSoc,
 } from "@/lib/store";
+import { usePagination } from "@/lib/pagination";
 import type { Severity, Vulnerability } from "@/lib/types";
 import { formatDate, formatDateTime } from "@/lib/format";
 
@@ -61,6 +63,8 @@ export default function VulnerabilitiesPage() {
     });
     return rows;
   }, [vulnerabilities, search, severity, status, exploited, sort]);
+
+  const pager = usePagination(filtered.length, `${search}|${severity}|${status}|${exploited}|${sort}`);
 
   const open = vulnerabilities.filter((v) => v.status === "open");
   const affected = new Set(vulnerabilities.flatMap((v) => v.affectedEndpointIds));
@@ -111,7 +115,7 @@ export default function VulnerabilitiesPage() {
           <table className="data">
             <thead><tr><th>CVE</th><th>Title</th><th className="num">CVSS</th><th className="num">EPSS</th><th>Exploited</th><th className="num">Assets</th><th>Status</th><th>Due</th></tr></thead>
             <tbody>
-              {filtered.map((vuln) => (
+              {filtered.slice(pager.start, pager.end).map((vuln) => (
                 <tr key={vuln.id} className="clickable" onClick={() => setSelectedId(vuln.id)}>
                   <td className="mono-cell">{vuln.id}</td>
                   <td>
@@ -129,7 +133,13 @@ export default function VulnerabilitiesPage() {
             </tbody>
           </table>
           {filtered.length === 0 ? <EmptyState icon="bug" title="No vulnerabilities match" sub="Clear filters or review the full exposure inventory." /> : null}
-          <div className="table-footer"><span>{filtered.length} findings · {filtered.reduce((sum, v) => sum + v.affectedEndpointIds.length, 0)} asset links</span><span className="mono">EPSS × CVSS PRIORITY</span></div>
+          <div className="table-footer">
+            <span>{filtered.length} findings · showing {filtered.length === 0 ? 0 : pager.start + 1}–{pager.end} · {filtered.reduce((sum, v) => sum + v.affectedEndpointIds.length, 0)} asset links</span>
+            <div className="row" style={{ gap: 10 }}>
+              <Pagination page={pager.page} pages={pager.pages} onPage={pager.setPage} />
+              <span className="mono">EPSS × CVSS PRIORITY</span>
+            </div>
+          </div>
         </div>
 
         <div className="stack">

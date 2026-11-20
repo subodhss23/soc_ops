@@ -11,6 +11,7 @@ import {
   KV,
   Modal,
   PageHeader,
+  Pagination,
   Panel,
   Search,
   SourceChip,
@@ -19,6 +20,7 @@ import {
 import { StackedBars } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { QUERY_TEMPLATES, runQuery, type QueryResult } from "@/lib/query";
+import { usePagination } from "@/lib/pagination";
 import { deleteSavedHunt, recordHuntRun, saveHunt, useSoc, useSimNow } from "@/lib/store";
 import type { SecurityEvent } from "@/lib/types";
 import { formatDateTime } from "@/lib/format";
@@ -94,6 +96,10 @@ export default function HuntPage() {
   }
 
   const summary = result?.summary;
+  const pager = usePagination(
+    result ? (summary ? result.rows.length : result.events.length) : 0,
+    `${query}|${result?.scanned ?? 0}|${summary ? "summary" : "events"}`,
+  );
 
   return (
     <>
@@ -171,12 +177,12 @@ export default function HuntPage() {
                     </thead>
                     <tbody>
                       {summary
-                        ? result.rows.map((row, index) => (
+                        ? result.rows.slice(pager.start, pager.end).map((row, index) => (
                           <tr key={index}>
                             {Object.entries(row).map(([key, value]) => <td key={key} className={key === "count" ? "num mono-cell" : "mono-cell"}>{String(value)}</td>)}
                           </tr>
                         ))
-                        : result.events.map((event) => (
+                        : result.events.slice(pager.start, pager.end).map((event) => (
                           <tr key={event.id} className="clickable" onClick={() => setSelected(event)}>
                             <td className="mono-cell nowrap">{formatDateTime(event.timestamp)}</td>
                             <td><SourceChip source={event.source} /></td>
@@ -193,8 +199,11 @@ export default function HuntPage() {
                   {result.rows.length === 0 ? <EmptyState icon="search" title="No results" sub="Broaden the time range, remove a predicate, or try a different hypothesis." /> : null}
                 </div>
                 <div className="table-footer">
-                  <span>Displayed rows are capped at {result.rows.length}. Scanned {result.scanned.toLocaleString()} events.</span>
-                  <span className="mono" style={{ color: "var(--faint)" }}>AEGIS QUERY ENGINE</span>
+                  <span>{result.rows.length} rows · showing {(summary ? result.rows.length : result.events.length) === 0 ? 0 : pager.start + 1}–{pager.end} · scanned {result.scanned.toLocaleString()} events</span>
+                  <div className="row" style={{ gap: 10 }}>
+                    <Pagination page={pager.page} pages={pager.pages} onPage={pager.setPage} />
+                    <span className="mono" style={{ color: "var(--faint)" }}>AEGIS QUERY ENGINE</span>
+                  </div>
                 </div>
               </Panel>
 

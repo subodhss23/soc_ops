@@ -58,6 +58,9 @@ The learning layer is the default experience for new learners.
 - Completion awards XP, skill evidence, a debrief, and an interview-ready explanation.
 - **Open console** is always available for free play.
 - **Threat packs:** double-extortion ransomware and AI-agent data exposure span alerts, incidents, detections, IOCs, lessons, replays, and response playbooks.
+- **Readiness assessment** is an eight-scenario, no-hint check with confidence calibration and a skill breakdown.
+- **Skill drills** are five-question practice sets weighted to the weakest skill, with instant feedback.
+- **Lists** are paged at 20 rows; use the page numbers or arrows in the table footer.
 - **Guided lessons** teach one concept with a live example and a retrieval check.
 - **Shadow replays** show an annotated analyst decision path with pause points.
 - **Tool translation** maps the work to CrowdStrike Falcon, SentinelOne Singularity, Palo Alto XSIAM, Splunk, and Microsoft Sentinel.

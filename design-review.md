@@ -306,4 +306,4 @@ The primary customer is a novice who has never used a SOC console. The learning 
 
 ### Evidence
 
-See `public/learn-showcase.png` for onboarding, Mission Control, the Mission Dock, and the debrief treatment. See `public/lessons-showcase.png` for the lesson, retrieval check, shadow replay, and pause point.
+See `public/learn-showcase.png` for onboarding, Mission Control, the Mission Dock, and the debrief treatment. See `public/lessons-showcase.png` for the lesson, retrieval check, shadow replay, and pause point. See `public/assessment-showcase.png` for the readiness assessment, confidence check, result calibration, and portfolio/readiness treatment. See `public/adaptive-drill-showcase.png` for the next-best-action band, drill brief, instant feedback, and drill result coverage.

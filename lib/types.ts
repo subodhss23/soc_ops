@@ -724,6 +724,55 @@ export type LearningMode = "guided" | "assisted" | "solo";
 export type LearningExperience = "none" | "some" | "analyst";
 export type LearningTimeBudget = "10" | "30" | "shift";
 
+export interface AssessmentOption {
+  id: string;
+  label: string;
+  feedback: string;
+}
+
+export interface AssessmentQuestion {
+  id: string;
+  skill: string;
+  scenario: string;
+  prompt: string;
+  options: AssessmentOption[];
+  correctId: string;
+  explanation: string;
+}
+
+export type AssessmentConfidence = "low" | "medium" | "high";
+
+export interface AssessmentAnswer {
+  optionId: string;
+  confidence: AssessmentConfidence;
+}
+
+export interface AssessmentResult {
+  id: string;
+  completedAt: string;
+  correct: number;
+  total: number;
+  score: number;
+  bySkill: Record<string, { correct: number; total: number }>;
+  confidence: Record<string, AssessmentConfidence>;
+  calibration: "well calibrated" | "overconfident" | "underconfident" | "mixed";
+  readiness: string;
+  weakestSkill?: string;
+  answers: Record<string, AssessmentAnswer>;
+}
+
+export interface DrillResult {
+  id: string;
+  completedAt: string;
+  correct: number;
+  total: number;
+  score: number;
+  bySkill: Record<string, { correct: number; total: number }>;
+  weakestSkill?: string;
+  answers: Record<string, string>;
+  questionIds: string[];
+}
+
 export interface LearningDebrief {
   missionId: string;
   completedAt: string;
@@ -751,6 +800,8 @@ export interface LearningState {
   startedAt: string;
   needsRetry?: boolean;
   retryReason?: string;
+  assessmentResults: AssessmentResult[];
+  drillResults: DrillResult[];
   lastDebrief?: LearningDebrief;
 }
 

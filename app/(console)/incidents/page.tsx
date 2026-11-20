@@ -8,6 +8,7 @@ import {
   EmptyState,
   Kpi,
   PageHeader,
+  Pagination,
   Panel,
   Search,
   SeverityChip,
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui";
 import { Donut, MiniBarRow } from "@/components/charts";
 import { Icon } from "@/components/icons";
+import { usePagination } from "@/lib/pagination";
 import { useSoc } from "@/lib/store";
 import type { IncidentStatus, Severity } from "@/lib/types";
 
@@ -53,6 +55,8 @@ export default function IncidentsPage() {
     value: incidents.filter((i) => i.status === state).length,
     color: state === "closed" ? "#9e9a89" : state === "new" ? "#7fa3a6" : state === "investigating" ? "#d79a3b" : state === "contained" ? "#7e9d83" : state === "eradicated" ? "#b0816f" : "#a49f8f",
   })).filter((segment) => segment.value > 0);
+
+  const pager = usePagination(filtered.length, `${search}|${severity}|${status}|${owner}|${sort}`);
 
   const attention = open.slice().sort((a, b) => a.slaDue.localeCompare(b.slaDue)).slice(0, 4);
 
@@ -103,7 +107,7 @@ export default function IncidentsPage() {
             <table className="data">
               <thead><tr><th>Incident</th><th>Severity</th><th>Status</th><th>Owner</th><th>Scope</th><th>SLA</th><th>Updated</th></tr></thead>
               <tbody>
-                {filtered.map((incident) => (
+                {filtered.slice(pager.start, pager.end).map((incident) => (
                   <tr key={incident.id} className="clickable">
                     <td>
                       <Link href={`/incidents/${incident.id}`} style={{ color: "inherit" }}>
@@ -124,8 +128,11 @@ export default function IncidentsPage() {
             {filtered.length === 0 ? <EmptyState icon="siren" title="No incidents match" sub="Try a different status or clear the search." /> : null}
           </div>
           <div className="table-footer">
-            <span>{filtered.length} incidents · {open.length} active</span>
-            <span className="mono">MTTR proxy 42m</span>
+            <span>{filtered.length} incidents · showing {filtered.length === 0 ? 0 : pager.start + 1}–{pager.end} · {open.length} active</span>
+            <div className="row" style={{ gap: 10 }}>
+              <Pagination page={pager.page} pages={pager.pages} onPage={pager.setPage} />
+              <span className="mono">MTTR proxy 42m</span>
+            </div>
           </div>
         </div>
 

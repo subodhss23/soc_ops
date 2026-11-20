@@ -37,7 +37,11 @@ Open **http://localhost:3010** and sign in with any analyst profile. The passwor
 - **Evidence-based validation:** missions complete only when the real console action happens.
 - **Debriefs:** strength, correction, next drill, and an interview-ready explanation.
 - **Tool fluency:** every path maps the work to CrowdStrike Falcon, SentinelOne Singularity, Palo Alto XSIAM, Splunk, and Microsoft Sentinel.
-- **Portfolio:** completed missions become visible proof of what the learner can do.
+- **Readiness assessment:** an eight-scenario, no-hint check with confidence calibration and skill breakdown.
+- **Portfolio export:** a downloadable Markdown portfolio with completed missions, skills, assessments, tool mappings, and interview-ready explanations.
+- **Adaptive path:** a next-best-action engine that explains the one thing to do next, based on evidence, assessment, and time budget.
+- **Skill radar + drills:** coverage shape across the path, plus five-question drills weighted to the weakest skill with instant feedback.
+- **Readable lists:** every table is paged at 20 rows, and dark-mode text is tuned for contrast on dim displays.
 - New learners start at `/learn`; experienced users can open the console immediately.
 
 ## What you can do
@@ -122,6 +126,8 @@ Open **http://localhost:3010** and sign in with any analyst profile. The passwor
 | Learning Path | `/learn` |
 | Guided lessons | `/learn/lessons/[id]` |
 | Shadow replays | `/learn/replays/[id]` |
+| Readiness assessment | `/learn/assessment` |
+| Skill drill | `/learn/drill` |
 | Guided demo | Top-bar **Guide** on every screen |
 | Settings | `/settings` |
 
@@ -130,6 +136,8 @@ Open **http://localhost:3010** and sign in with any analyst profile. The passwor
 - `public/learn-showcase.png` — learning onboarding, Mission Control, Mission Dock, debrief and portfolio.
 - `public/lessons-showcase.png` — guided lesson, retrieval check, shadow replay, and pause point.
 - `public/threat-pack-showcase.png` — double-extortion ransomware, AI-agent data exposure, and their shadow replays.
+- `public/assessment-showcase.png` — readiness assessment, scenario confidence, results, and readiness on the path.
+- `public/adaptive-drill-showcase.png` — next best action, drill brief, instant feedback, and drill results with skill coverage.
 - `public/guide-showcase.png` — Demo Analyst invitation, guided path, screen reference, mobile guide.
 - `public/feature-showcase.png` — sandbox detonation, attack graph, live response shell, mobile report.
 - `public/design-before-after.png` — visual before/after from the design review.

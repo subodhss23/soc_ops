@@ -36,6 +36,7 @@ const NAV: Array<{ label: string; items: NavItem[] }> = [
     label: "Command",
     items: [
       { href: "/learn", label: "Learning Path", icon: "target", badge: "none" },
+      { href: "/learn/drill", label: "Skill Drill", icon: "zap", badge: "none" },
       { href: "/dashboard", label: "Command Center", icon: "grid", badge: "none" },
       { href: "/alerts", label: "Alert Queue", icon: "alert", badge: "alerts" },
       { href: "/incidents", label: "Incidents", icon: "siren", badge: "incidents" },
@@ -80,6 +81,7 @@ const NAV: Array<{ label: string; items: NavItem[] }> = [
 
 function isActive(pathname: string, href: string) {
   if (href === "/dashboard") return pathname === "/dashboard";
+  if (href === "/learn") return pathname === "/learn" || pathname.startsWith("/learn/lessons") || pathname.startsWith("/learn/replays") || pathname.startsWith("/learn/assessment");
   if (href === "/endpoints") return pathname.startsWith("/endpoints") || pathname.startsWith("/processes");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -357,8 +359,9 @@ export function Shell({ children }: { children: ReactNode }) {
 
         <div className="page" key={pathname}>{children}</div>
 
-        <footer className="no-print" style={{ padding: "0 24px 20px", display: "flex", justifyContent: "space-between", gap: 10, color: "var(--faint)", fontSize: 9, fontFamily: "var(--mono)" }}>
+        <footer className="app-footer no-print">
           <span>AEGIS SOC · SIMULATION ENVIRONMENT · NO REAL TELEMETRY</span>
+          <span className="app-footer-credit">Built in California by <b>Subodh</b></span>
           <span>⌘K COMMAND · G+KEY NAVIGATION</span>
         </footer>
       </main>

@@ -14,10 +14,12 @@ import {
   Modal,
   PageHeader,
   Panel,
+  Pagination,
   ProgressBar,
   Search,
 } from "@/components/ui";
 import { Icon } from "@/components/icons";
+import { usePagination } from "@/lib/pagination";
 import type { IntelIOC } from "@/lib/types";
 import { addIntelIoc, blockIoc, inspectEntity, useSoc } from "@/lib/store";
 import { formatDateTime } from "@/lib/format";
@@ -49,6 +51,8 @@ export default function IntelPage() {
       return true;
     });
   }, [intel, search, type, verdict, status]);
+
+  const pager = usePagination(filtered.length, `${search}|${type}|${verdict}|${status}`);
 
   const relatedAlerts = useMemo(() => (selected ? alerts.filter((a) => selected.relatedAlertIds.includes(a.id)) : []), [alerts, selected]);
   const actors = useMemo(() => {
@@ -104,7 +108,7 @@ export default function IntelPage() {
             <table className="data">
               <thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Confidence</th><th>Source</th><th>Actor / campaign</th><th>Last seen</th><th>Status</th></tr></thead>
               <tbody>
-                {filtered.map((ioc) => (
+                {filtered.slice(pager.start, pager.end).map((ioc) => (
                   <tr key={ioc.id} className="clickable" onClick={() => setSelectedId(ioc.id)}>
                     <td>
                       <div className="mono small" style={{ color: "var(--text)" }}>{ioc.value}</div>
@@ -123,7 +127,13 @@ export default function IntelPage() {
             </table>
             {filtered.length === 0 ? <EmptyState icon="fingerprint" title="No indicators match" sub="Clear the filters or add an analyst IOC." /> : null}
           </div>
-          <div className="table-footer"><span>{filtered.length} indicators · {intel.filter((i) => i.verdict === "malicious").length} malicious</span><span className="mono">AEGIS INTEL</span></div>
+          <div className="table-footer">
+            <span>{filtered.length} indicators · showing {filtered.length === 0 ? 0 : pager.start + 1}–{pager.end} · {intel.filter((i) => i.verdict === "malicious").length} malicious</span>
+            <div className="row" style={{ gap: 10 }}>
+              <Pagination page={pager.page} pages={pager.pages} onPage={pager.setPage} />
+              <span className="mono">AEGIS INTEL</span>
+            </div>
+          </div>
         </div>
 
         <div className="stack">

@@ -187,14 +187,21 @@ Next shift: verify containment, review failed actions, and continue the open obj
 
         <div className="stack">
           <Panel title="Readiness" icon="gauge" guide="reports-readiness">
-            <div className="row" style={{ gap: 14 }}>
-              <RadialScore value={readiness.score} size={88} color={readiness.score > 70 ? "var(--accent-2)" : "var(--accent)"} label={`${readiness.score}`} sub="score" />
-              <div className="grow">
-                <div className="row between" style={{ fontSize: 10 }}><span className="faint">Objectives</span><span className="mono">{readiness.objectives}%</span></div>
-                <div className="row between" style={{ fontSize: 10, marginTop: 4 }}><span className="faint">Accuracy</span><span className="mono">{readiness.accuracy}%</span></div>
-                <div className="row between" style={{ fontSize: 10, marginTop: 4 }}><span className="faint">Containment</span><span className="mono">{readiness.containment}%</span></div>
-                <div className="row between" style={{ fontSize: 10, marginTop: 4 }}><span className="faint">Coverage</span><span className="mono">{readiness.coverage}%</span></div>
-                <div className="row between" style={{ fontSize: 10, marginTop: 4 }}><span className="faint">Consistency</span><span className="mono">{readiness.consistency}%</span></div>
+            <div className="readiness-summary">
+              <RadialScore value={readiness.score} size={92} thickness={8} color={readiness.score > 70 ? "var(--accent-2)" : "var(--accent)"} label={`${readiness.score}`} sub="score" />
+              <div className="readiness-metrics">
+                {([
+                  ["Objectives", readiness.objectives],
+                  ["Accuracy", readiness.accuracy],
+                  ["Containment", readiness.containment],
+                  ["Coverage", readiness.coverage],
+                  ["Consistency", readiness.consistency],
+                ] as Array<[string, number]>).map(([label, value]) => (
+                  <div key={label} className="readiness-metric">
+                    <span>{label}</span>
+                    <span className="mono">{value}%</span>
+                  </div>
+                ))}
               </div>
             </div>
             <div className="divider" />

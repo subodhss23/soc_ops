@@ -89,6 +89,8 @@ function defaultLearning(): LearningState {
     completedReplays: [],
     lessonAnswers: {},
     replayAnswers: {},
+    assessmentResults: [],
+    drillResults: [],
     skills: {},
     hintsUsed: 0,
     startedAt: SIM_EPOCH,
@@ -660,6 +662,37 @@ export function completeShadowReplay(replayId: string, answerId?: string) {
       notify(d, "academy", "Shadow replay complete", replay.title, "/learn");
     }
     if (answerId) d.learning.replayAnswers[replayId] = answerId;
+  });
+}
+
+export function saveDrillResult(result: import("./types").DrillResult) {
+  update((d) => {
+    d.learning.drillResults = [result, ...(d.learning.drillResults ?? [])].slice(0, 25);
+    // Drills add a small amount of evidence to the skills they touched.
+    for (const [skill, value] of Object.entries(result.bySkill)) {
+      if (value.correct > 0) {
+        d.learning.skills[skill] = (d.learning.skills[skill] ?? 0) + Math.min(1, value.correct);
+      }
+    }
+    d.progress.xp += result.correct * 5;
+    d.progress.level = levelFor(d.progress.xp);
+    pushToast(
+      d,
+      "Drill complete",
+      result.correct > 0 ? `${result.correct}/${result.total} correct · evidence updated` : `${result.correct}/${result.total} correct · review the explanations`,
+      result.score >= 60 ? "success" : "warning",
+      "/learn/drill",
+    );
+  });
+}
+
+export function saveAssessmentResult(result: import("./types").AssessmentResult) {
+  update((d) => {
+    d.learning.assessmentResults = [result, ...(d.learning.assessmentResults ?? [])].slice(0, 10);
+    d.progress.xp += 50;
+    d.progress.level = levelFor(d.progress.xp);
+    pushToast(d, "Assessment complete", `${result.score}% · ${result.readiness}`, result.score >= 70 ? "success" : "warning", "/learn");
+    notify(d, "academy", "Readiness assessment", `${result.score}% · ${result.readiness}`, "/learn");
   });
 }
 

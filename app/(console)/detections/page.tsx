@@ -13,6 +13,7 @@ import {
   MitreChip,
   Modal,
   PageHeader,
+  Pagination,
   Panel,
   Search,
   SeverityChip,
@@ -23,6 +24,7 @@ import {
   Toggle,
 } from "@/components/ui";
 import { AttackCoverage } from "@/components/attack";
+import { usePagination } from "@/lib/pagination";
 import { Icon } from "@/components/icons";
 import { runQuery } from "@/lib/query";
 import {
@@ -88,6 +90,8 @@ export default function DetectionsPage() {
       return true;
     });
   }, [detections, search, severity, source, enabled]);
+
+  const pager = usePagination(filtered.length, `${search}|${severity}|${source}|${enabled}`);
 
   const coverageCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -176,7 +180,7 @@ export default function DetectionsPage() {
             <table className="data">
               <thead><tr><th style={{ width: 44 }}>On</th><th>Rule</th><th>Severity</th><th>Source</th><th>ATT&CK</th><th className="num">Hits</th><th className="num">FP</th><th>Fidelity</th><th>Last hit</th></tr></thead>
               <tbody>
-                {filtered.map((rule) => (
+                {filtered.slice(pager.start, pager.end).map((rule) => (
                   <tr key={rule.id} className="clickable" onClick={() => setSelectedId(rule.id)}>
                     <td onClick={(e) => e.stopPropagation()}><Toggle checked={rule.enabled} onChange={() => toggleRule(rule.id)} /></td>
                     <td>
@@ -196,7 +200,13 @@ export default function DetectionsPage() {
             </table>
             {filtered.length === 0 ? <EmptyState icon="shield" title="No rules match" sub="Clear the filters or create a detection from a hunt." /> : null}
           </div>
-          <div className="table-footer"><span>{filtered.length} rules · {filtered.reduce((sum, r) => sum + r.hits, 0)} hits</span><span className="mono">AEGIS DETECTION ENGINE</span></div>
+          <div className="table-footer">
+            <span>{filtered.length} rules · showing {filtered.length === 0 ? 0 : pager.start + 1}–{pager.end} · {filtered.reduce((sum, r) => sum + r.hits, 0)} hits</span>
+            <div className="row" style={{ gap: 10 }}>
+              <Pagination page={pager.page} pages={pager.pages} onPage={pager.setPage} />
+              <span className="mono">AEGIS DETECTION ENGINE</span>
+            </div>
+          </div>
         </div>
 
         <div className="stack">

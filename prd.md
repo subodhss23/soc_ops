@@ -1,7 +1,7 @@
 # Aegis SOC — Product Requirements & Release Plan
 
 **Document type:** PRD / release plan
-**Version:** 2.1
+**Version:** 2.4
 **Status:** Building the learning platform
 **Owner:** Product & Security Engineering
 
@@ -136,7 +136,7 @@ The existing guided demo remains the **interface orientation**. Missions become 
 ### 2.6 Next steps after this build
 
 1. ~~Add guided lessons and Shadow replays for the first five concepts.~~ **Shipped for six concepts and four replays.**
-2. Add diagnostic scenario scoring and adaptive mission selection.
+2. ~~Add diagnostic scenario scoring.~~ **Readiness assessment shipped.** Next: adaptive mission selection.
 3. Add assessment mode with no hints and confidence calibration.
 4. Add trainer authoring for missions and cohort assignment.
 5. Add portfolio export and interview brief generation.
@@ -214,6 +214,9 @@ The existing guided demo remains the **interface orientation**. Missions become 
 | 26 | Live shift data | Deterministic batches at 10m, 30m, then every 45m: alerts, incidents, endpoints, events, network, email, identity, vulnerabilities, detection hits |
 | 27 | Learning platform | `/learn` Mission Control, onboarding, three role paths, missions with real validation, Mission Dock, guided lessons, shadow replays, skill evidence, debriefs, tool translation, portfolio |
 | 28 | Ransomware + AI threat packs | Double-extortion ransomware and AI-agent data exposure across alerts, incidents, detections, IOCs, playbooks, lessons, and replays |
+| 29 | Readiness assessment + portfolio | No-hint scenario assessment, confidence calibration, readiness profiles, Markdown portfolio export |
+| 30 | Adaptive path + skill drills | Next-best-action engine, skill radar, weighted rapid drills with instant feedback |
+| 31 | List pagination + readability | Every list is paged at 20 rows; brighter dark-mode text; centered radial scores |
 
 ### P1 — Delivered or deferred
 
@@ -260,6 +263,24 @@ The existing guided demo remains the **interface orientation**. Missions become 
 - Missions award evidence for named skills.
 - Completed missions produce interview-ready explanations.
 - Tool translation maps the work to Falcon, Singularity, XSIAM, Splunk, and Sentinel.
+
+### Readiness assessment
+> As a learner, I can test my judgment without hints and understand whether my confidence matches my accuracy.
+
+**Acceptance**
+- Eight scenario questions across the core skills.
+- No hints or immediate feedback during the assessment.
+- Every answer requires a confidence rating.
+- Results show score, readiness, skill breakdown, calibration, weakest skill, and history.
+- Assessment evidence is included in the portfolio.
+
+### Portfolio export
+> As a learner, I can export evidence of what I have done and what I can explain.
+
+**Acceptance**
+- Markdown download includes profile, path, readiness, skills, assessments, missions, lessons, replays, tool mappings, and interview statements.
+- Export is available from Mission Control and the assessment result.
+- No server or external dependency is required.
 
 ### Guided lesson
 > As a novice, I can learn one concept in two minutes with a live example and check my understanding before doing the task.
@@ -474,6 +495,32 @@ The existing guided demo remains the **interface orientation**. Missions become 
 - Learning modes: Guided, Assisted, Solo, and free play.
 - Default landing is `/learn` for learners; free-play console remains one click away.
 
+### 7.19 Readiness assessment
+- Eight scenario questions with no hints and no immediate feedback.
+- Confidence rating per answer; calibration compares confidence with correctness.
+- Skill breakdown, readiness label, weakest skill, and attempt history.
+- Results persist and contribute to the portfolio.
+
+### 7.20 Portfolio export
+- Markdown export of path, readiness, skills, assessment history, completed missions, lessons, replays, tool translations, and interview statements.
+- Browser download from Mission Control and assessment results.
+- No server-side dependency.
+
+### 7.22 List pagination and readability
+- Every table and list page is paged at 20 rows with previous/next and numbered pages.
+- Pagination resets when a filter changes and clamps when results shrink.
+- Dark-mode text uses a brighter body, muted, and faint palette for legibility on low-brightness displays.
+- Radial score numbers are optically centered; the label sits inside the lower arc.
+
+### 7.21 Adaptive path, skill radar, and drills
+- Next-best-action engine ranks mission, lesson, replay, assessment, and drill from evidence, assessment, and time budget.
+- The action explains *why* it was chosen, in plain language.
+- The strip is compact and is suppressed when it duplicates the mission card's own CTA.
+- Brand-new learners get the first mission, never an inferred gap.
+- Skill radar shows coverage shape across the path; it is not a talent score.
+- Drills: five questions weighted to the weakest skills, instant feedback, explanation, and skill evidence.
+- Drill history persists; drills never change the assessment score.
+
 ### 7.18 Guided lessons and shadow replays
 - Lessons: concept sections, a live example, one retrieval question, feedback, completion, skill evidence, and interview sentence.
 - Shadow replays: timestamped frames, evidence, analyst actions, auto-play/pause, decision point, debrief, and portfolio evidence.
@@ -556,6 +603,9 @@ The existing guided demo remains the **interface orientation**. Missions become 
 | M7 | Learning platform: Mission Control, onboarding, missions, Mission Dock, debriefs, tool translation | ✅ Complete |
 | M8 | Guided lessons, retrieval checks, shadow replays, pause points, lesson/replay portfolio evidence | ✅ Complete |
 | M9 | Ransomware double-extortion and AI-agent threat packs across the console and learning path | ✅ Complete |
+| M10 | Readiness assessment, confidence calibration, readiness profiles, portfolio export | ✅ Complete |
+| M11 | Adaptive next-best-action, skill radar, weighted skill drills | ✅ Complete |
+| M12 | 20-row pagination everywhere, dark-mode contrast pass, radial score centering, command-line wrapping | ✅ Complete |
 
 ---
 
@@ -598,6 +648,14 @@ The existing guided demo remains the **interface orientation**. Missions become 
 - [x] Completed missions produce skill evidence, a debrief, and interview-ready language.
 - [x] Tool translation covers CrowdStrike Falcon, SentinelOne Singularity, Palo Alto XSIAM, Splunk, and Microsoft Sentinel.
 - [x] Guided lessons and shadow replays are reachable from `/learn`, persist completion, and add skill evidence.
+- [x] Readiness assessment runs without hints, records confidence, and produces a calibrated result.
+- [x] Portfolio export downloads a complete Markdown record.
+- [x] Next-best-action explains the next step and never sends a new learner to an inferred gap.
+- [x] Skill radar and drills are reachable from `/learn` and the sidebar.
+- [x] Drill answers add evidence, persist history, and leave assessment scores unchanged.
+- [x] Every list is paged at 20 rows and resets on filter change.
+- [x] Long command lines wrap inside their container without overlapping adjacent rows.
+- [x] Radial score numbers are vertically centered.
 - [x] Mobile guide is usable at 390px without page overflow.
 - [x] Docs updated to match implementation.
 

@@ -498,6 +498,47 @@ A learner at 100% readiness should be able to explain, for any alert: what fired
 - Completion produces a takeaway, one correction, and an interview sentence.
 - Replays are recorded evidence and never change live simulation state.
 
+**Readiness assessment**
+- Eight scenario questions across triage, process, containment, hunting, identity, ransomware, AI, and SOAR.
+- No hints, no step checklist, no immediate answer feedback.
+- Every answer requires a confidence rating.
+- Results show score, skill breakdown, calibration, readiness label, weakest skill, and history.
+- Assessment mode is separate from guided/assisted/solo mission play.
+
+**Footer**
+- Persistent console footer: simulation disclaimer, "Built in California by Subodh", and keyboard hints.
+- Centered and stacked on mobile.
+
+**Lists and pagination**
+- Every table or card list is paged at 20 rows.
+- Footer shows total, visible range, and numbered pages with previous/next.
+- Pagination resets on filter change and clamps when the result set shrinks.
+- Long values wrap inside their cell; command lines use a block container with `overflow-wrap: anywhere`.
+
+**Dark-mode legibility**
+- Body text, muted text, and faint metadata are tuned separately; metadata never drops below readable contrast on `--surface`.
+- Radial scores center the number optically and place the label inside the lower arc.
+
+**Adaptive next action**
+- A compact strip at the top of Mission Control: icon, kicker, one-line title, a two-line reason, and one primary CTA.
+- It is hidden when it would repeat the mission card already on screen; the mission card carries its own CTA.
+- The strip states the action, the reason, the time cost, and the skill it serves.
+- Priority: continue an open mission → first mission for a new learner → stale assessment → concept for the weakest skill → replay → next mission → mixed drill.
+- Never infer a weakness before the learner has produced evidence.
+
+**Skill radar and drills**
+- Radar shows coverage shape across the path skills, not a talent score.
+- Drills are five questions weighted to the weakest skills, with instant feedback and an explanation.
+- Drills add evidence and persist history; they do not change the assessment score.
+- Correct answers reveal green; the chosen wrong answer reveals red and the reason.
+- Drill intro: one hero with copy on the left and session facts on the right, then focus skills and the session plan.
+- Drill question: main card plus a sticky rail with focus skill, live counters, and a session strip with progress dots.
+- Drill result: score, evidence added, answer review with reasoning, coverage, and history.
+
+**Portfolio export**
+- One click exports a Markdown portfolio with profile, path, readiness, skill evidence, assessments, completed missions, lessons, replays, tool mapping, and interview statements.
+- The portfolio is the learner’s external proof of work.
+
 **Career layer**
 - Every mission explains the equivalent work in CrowdStrike Falcon, SentinelOne Singularity, Palo Alto XSIAM, Splunk, or Microsoft Sentinel.
 - Debrief includes “what you can say in an interview.”

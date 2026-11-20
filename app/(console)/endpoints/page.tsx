@@ -22,7 +22,7 @@ import { useSoc } from "@/lib/store";
 import { riskBand } from "@/lib/format";
 import type { EndpointStatus, Platform } from "@/lib/types";
 
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 20;
 
 export default function EndpointsPage() {
   const endpoints = useSoc((s) => s.endpoints);

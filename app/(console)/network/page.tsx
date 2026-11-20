@@ -12,8 +12,10 @@ import {
   KV,
   PageHeader,
   Panel,
+  Pagination,
   Search,
 } from "@/components/ui";
+import { usePagination } from "@/lib/pagination";
 import { MiniBarRow } from "@/components/charts";
 import { Icon } from "@/components/icons";
 import { blockIndicator, useSoc } from "@/lib/store";
@@ -40,6 +42,8 @@ export default function NetworkPage() {
       return true;
     }).sort((a, b) => b.timestamp.localeCompare(a.timestamp));
   }, [network, search, verdict, direction, protocol]);
+
+  const pager = usePagination(filtered.length, `${search}|${verdict}|${direction}|${protocol}`);
 
   const topDestinations = useMemo(() => {
     const counts: Record<string, { count: number; bytes: number; verdict: string }> = {};
@@ -93,7 +97,7 @@ export default function NetworkPage() {
             <table className="data">
               <thead><tr><th>Time</th><th>Source</th><th>Destination</th><th>Process</th><th>Proto</th><th className="num">Bytes</th><th>Geo / ASN</th><th>Verdict</th></tr></thead>
               <tbody>
-                {filtered.slice(0, 200).map((flow) => (
+                {filtered.slice(pager.start, pager.end).map((flow) => (
                   <tr key={flow.id} className={`clickable ${flow.verdict === "malicious" ? "malicious-row" : ""}`} onClick={() => setSelectedId(flow.id)}>
                     <td className="mono-cell nowrap">{formatDateTime(flow.timestamp)}</td>
                     <td className="mono-cell">{flow.hostname}<div className="tiny faint">{flow.srcIp}</div></td>
@@ -109,7 +113,13 @@ export default function NetworkPage() {
             </table>
             {filtered.length === 0 ? <EmptyState icon="network" title="No flows match" sub="Clear filters or broaden the time range." /> : null}
           </div>
-          <div className="table-footer"><span>{filtered.length} flows shown · {filtered.reduce((sum, f) => sum + f.bytes, 0) > 0 ? formatBytes(filtered.reduce((sum, f) => sum + f.bytes, 0)) : "0 B"} transferred</span><span className="mono">NGFW · DNS · TLS METADATA</span></div>
+          <div className="table-footer">
+            <span>{filtered.length} flows · showing {filtered.length === 0 ? 0 : pager.start + 1}–{pager.end} · {filtered.reduce((sum, f) => sum + f.bytes, 0) > 0 ? formatBytes(filtered.reduce((sum, f) => sum + f.bytes, 0)) : "0 B"} transferred</span>
+            <div className="row" style={{ gap: 10 }}>
+              <Pagination page={pager.page} pages={pager.pages} onPage={pager.setPage} />
+              <span className="mono">NGFW · DNS · TLS METADATA</span>
+            </div>
+          </div>
         </div>
 
         <div className="stack">
