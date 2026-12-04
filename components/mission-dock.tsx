@@ -99,9 +99,6 @@ export function MissionDock() {
           <div className="mission-dock-title">{mission.title}</div>
           <div className="mission-dock-step">{learning.mode === "solo" ? "Solo mode — complete the mission from the brief. Hints and step guidance are hidden." : `${step.title} — ${step.instruction}`}</div>
         </div>
-        <div className="mission-dock-progress" aria-hidden="true">
-          <span style={{ width: `${progress}%` }} />
-        </div>
         <div className="mission-dock-actions">
           {learning.mode === "solo" ? (
             <span className="mission-btn ghost" title="Hints are disabled in Solo mode">Solo</span>
@@ -117,6 +114,9 @@ export function MissionDock() {
             <Icon name="book" size={11} /> Path
           </button>
         </div>
+      </div>
+      <div className="mission-dock-progress" aria-hidden="true">
+        <span style={{ width: `${progress}%` }} />
       </div>
       {hintOpen ? (
         <div className="mission-hint">

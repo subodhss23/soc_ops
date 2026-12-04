@@ -6,18 +6,27 @@ Aegis SOC places you inside a living enterprise — 150 endpoints, 60 identities
 
 No backend. No agents. No real malware. Everything runs in the browser and persists locally.
 
-![Aegis SOC](https://img.shields.io/badge/status-simulation-d79a3b) ![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black) ![React](https://img.shields.io/badge/React-19.3-61dafb) ![License](https://img.shields.io/badge/license-training%20demo-7e9d83)
+![Aegis SOC](https://img.shields.io/badge/status-simulation-94aac1) ![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black) ![React](https://img.shields.io/badge/React-19.3-61dafb) ![License](https://img.shields.io/badge/license-training%20demo-7fa58c)
 
 ![Aegis SOC Command Center](public/readme-command-center.png)
 
 *Command Center — shift state, alert volume, SLA pressure, academy progress, and live detections.*
+
+### Visual language — WATCHFLOOR
+
+The console was rebuilt around a single idea: **it should look like a tool someone works a shift in, not a dashboard concept**. Graphite and paper instead of gold and teal. IBM Plex Sans for the interface, IBM Plex Mono for identifiers, timestamps, queries, and metrics. Hairline rules, flat surfaces, 4px corners, one monochrome primary action, semantic severity color, and a persistent status bar with the simulated clock.
+
+- **Dark:** near-black graphite `#0a0b0d`, pale steel text `#ced4da`, steel accent `#94aac1`, near-white action `#e6e9ec`.
+- **Light:** warm paper `#f3f3f0`, white panels, ink text `#262c33`, near-black action `#11161b`.
+- No neon cyan, no gold gradients, no glassmorphism, no giant condensed hero type.
+- Full design system and rationale: [`design.md`](design.md) §7 and [`prompts.md`](prompts.md) §11.
 
 ---
 
 ## Quick start
 
 ```bash
-cd 154_soc_ops_sim
+cd soc_ops
 npm install
 npm run dev
 ```
@@ -137,15 +146,8 @@ Open **http://localhost:3010** and sign in with any analyst profile. The passwor
 
 ## Showcase
 
-- `public/learn-showcase.png` — learning onboarding, Mission Control, Mission Dock, debrief and portfolio.
-- `public/lessons-showcase.png` — guided lesson, retrieval check, shadow replay, and pause point.
-- `public/threat-pack-showcase.png` — double-extortion ransomware, AI-agent data exposure, and their shadow replays.
-- `public/assessment-showcase.png` — readiness assessment, scenario confidence, results, and readiness on the path.
-- `public/adaptive-drill-showcase.png` — next best action, drill brief, instant feedback, and drill results with skill coverage.
-- `public/readme-command-center.png` — Command Center hero shot used at the top of this README.
-- `public/guide-showcase.png` — Demo Analyst invitation, guided path, screen reference, mobile guide.
-- `public/feature-showcase.png` — sandbox detonation, attack graph, live response shell, mobile report.
-- `public/design-before-after.png` — visual before/after from the design review.
+- `public/readme-command-center.png` — current Command Center hero (dark, WATCHFLOOR).
+- Older `*-showcase.png` assets in `public/` document earlier iterations of the product and the learning layer. They are kept for history; the Command Center screenshot above is the canonical current design.
 
 ## Simulation model
 
@@ -178,10 +180,20 @@ npm run typecheck  # strict TypeScript
 
 ## Documentation
 
-- [`design.md`](design.md) — product thesis, personas, UX, module specs, visual language
-- [`architecture.md`](architecture.md) — architecture, data model, store, seed generation, query engine
-- [`installation.md`](installation.md) — setup, operation, troubleshooting, deployment
-- [`prd.md`](prd.md) — product requirements, acceptance criteria, release plan
+- [`prompts.md`](prompts.md) — master build prompt: thesis, audience, world, screens, simulation, voice, WATCHFLOOR design direction, money, build plan.
+- [`prd.md`](prd.md) — product requirements, acceptance criteria, release plan.
+- [`technical_architect.md`](technical_architect.md) — architecture, data model, store, seed generation, query engine.
+- [`design.md`](design.md) — product thesis, personas, UX, module specs, WATCHFLOOR design system.
+- [`user_stories.md`](user_stories.md) — personas, journeys, story map, acceptance criteria.
+- [`tests.md`](tests.md) — test strategy and test-case catalogue.
+- [`features_backlogs.md`](features_backlogs.md) — shipped, partial, next, refused.
+- [`instructions.md`](instructions.md) — install, run, test, reset, and deploy overview.
+- [`production.md`](production.md) — AlmaLinux + Podman deployment with Postgres, TLS, backups, rollback.
+- [`marketing.md`](marketing.md) — segments, positioning, channels, pricing, launch.
+- [`security.md`](security.md) — threat model, OWASP Top 10, implemented controls.
+- [`overview.html`](overview.html) — internal-only technical/product overview. Open locally; not served by the app.
+- [`architecture.md`](architecture.md) and [`installation.md`](installation.md) — deeper original architecture and operations notes.
+- [`design-review.md`](design-review.md) — the review trail, including the WATCHFLOOR pass.
 
 ## Keyboard shortcuts
 

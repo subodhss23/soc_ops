@@ -81,7 +81,7 @@ export function ProcessLineage({ lineage, endpointId }: { lineage: ProcessEntity
       {lineage.map((process, index) => (
         <div key={process.id} className={`lineage-item ${process.malicious ? "malicious" : ""}`}>
           <Icon name={process.malicious ? "bug" : "box"} size={13} style={{ color: process.malicious ? "var(--danger)" : "var(--muted)" }} />
-          <Link href={`/processes/${process.id}`} className="lineage-name" style={{ color: process.malicious ? "#ffb0b7" : "var(--text)" }}>
+          <Link href={`/processes/${process.id}`} className="lineage-name" style={{ color: process.malicious ? "var(--danger)" : "var(--text)" }}>
             {process.name}
           </Link>
           <span className="lineage-meta">PID {process.pid}</span>

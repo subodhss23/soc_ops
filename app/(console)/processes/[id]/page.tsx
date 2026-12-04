@@ -152,7 +152,7 @@ export default function ProcessPage() {
             {process.decodedCommand ? (
               <>
                 <div className="mono tiny faint" style={{ margin: "8px 0 4px" }}>DECODED PREVIEW</div>
-                <div className="cmdline" style={{ color: "#ffd7a1" }}>{process.decodedCommand}</div>
+                <div className="cmdline" style={{ color: "var(--code)" }}>{process.decodedCommand}</div>
               </>
             ) : null}
             <div className="divider" />
@@ -345,7 +345,7 @@ export default function ProcessPage() {
           <Panel title="Network destinations" icon="globe" flush>
             <div style={{ padding: "4px 8px" }}>
               {process.network.length === 0 ? <div className="empty-sub" style={{ padding: 12 }}>No outbound connections.</div> : process.network.map((connection) => (
-                <div key={connection.id} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid rgba(126,180,200,.06)" }}>
+                <div key={connection.id} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid var(--line)" }}>
                   <div style={{ minWidth: 0 }}>
                     <div className="mono tiny truncate" style={{ maxWidth: 220 }}>{connection.domain ?? connection.dstIp}</div>
                     <div className="tiny faint">{connection.asn} · {connection.geo}</div>

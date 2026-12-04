@@ -281,8 +281,8 @@ export default function AlertsPage() {
                   </th>
                   <th style={{ width: 82 }}>Severity</th>
                   <th>Alert</th>
-                  <th>Entity</th>
-                  <th>Status / SLA</th>
+                  <th style={{ width: 150 }}>Entity</th>
+                  <th style={{ width: 160 }}>Status / SLA</th>
                 </tr>
               </thead>
               <tbody>
@@ -304,7 +304,7 @@ export default function AlertsPage() {
                             <SourceIcon source={alert.source} size={12} />
                           </div>
                           <div style={{ minWidth: 0 }}>
-                            <div className="table-title truncate" style={{ maxWidth: 420 }}>{alert.flagged ? "★ " : ""}{alert.title}</div>
+                            <div className="table-title truncate" style={{ maxWidth: 420 }} title={alert.title}>{alert.flagged ? "★ " : ""}{alert.title}</div>
                             <div className="table-sub">
                               <span>{alert.id}</span>
                               <span className="mini-sep" />

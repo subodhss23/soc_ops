@@ -92,7 +92,7 @@ export default function AcademyPage() {
                   const completed = progress.completedDays.includes(day.day);
                   const active = day.day === academy.currentDay;
                   return (
-                    <div key={day.day} className={`panel ${active ? "accent-line" : ""}`} style={{ opacity: locked ? 0.55 : 1, borderColor: active ? "rgba(215,154,59,.28)" : undefined }}>
+                    <div key={day.day} className={`panel ${active ? "accent-line" : ""}`} style={{ opacity: locked ? 0.55 : 1, borderColor: active ? "var(--line-strong)" : undefined }}>
                       <div style={{ padding: 13 }}>
                         <div className="row between">
                           <div className="row" style={{ gap: 8 }}>

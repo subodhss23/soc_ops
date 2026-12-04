@@ -456,7 +456,7 @@ The existing guided demo remains the **interface orientation**. Missions become 
 ### 7.12 Guided demo
 - **Guided path:** 17 steps across orientation, triage, endpoint forensics, live shell, sandbox, incident graph, hunting, and academy.
 - **This screen:** route-aware control catalog with collapsible entries; every entry explains purpose and mechanism.
-- **Targeting:** data-guide anchors + visibility checks + scroll-into-view + single gold focus outline.
+- **Targeting:** data-guide anchors + visibility checks + scroll-into-view + single action-colored focus outline.
 - **Activation:** steps and Show me actions can open a drawer, tab, modal, or live shell before highlighting.
 - **State:** progress, completion, and invitation dismissal persist in `aegis.guide.v1`; restart is available in the guide and Settings.
 - **Accessibility:** focusable card, `←`/`→` navigation, Escape, aria-selected mode tabs, no page lock.

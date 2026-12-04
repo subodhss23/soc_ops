@@ -53,7 +53,7 @@ export default function IncidentsPage() {
   const statusMix = (["new", "investigating", "contained", "eradicated", "recovered", "closed"] as IncidentStatus[]).map((state) => ({
     label: state,
     value: incidents.filter((i) => i.status === state).length,
-    color: state === "closed" ? "#9e9a89" : state === "new" ? "#7fa3a6" : state === "investigating" ? "#d79a3b" : state === "contained" ? "#7e9d83" : state === "eradicated" ? "#b0816f" : "#a49f8f",
+    color: state === "closed" ? "var(--faint)" : state === "new" ? "var(--info)" : state === "investigating" ? "var(--warn)" : state === "contained" ? "var(--ok)" : state === "eradicated" ? "var(--violet)" : "var(--muted)",
   })).filter((segment) => segment.value > 0);
 
   const pager = usePagination(filtered.length, `${search}|${severity}|${status}|${owner}|${sort}`);
@@ -143,7 +143,7 @@ export default function IncidentsPage() {
           <Panel title="SLA priority" sub="Next to breach" icon="timer" flush guide="incidents-sla">
             <div style={{ padding: 8 }}>
               {attention.map((incident) => (
-                <Link key={incident.id} href={`/incidents/${incident.id}`} className="row between" style={{ padding: "8px 4px", borderBottom: "1px solid rgba(126,180,200,.06)", color: "inherit" }}>
+                <Link key={incident.id} href={`/incidents/${incident.id}`} className="row between" style={{ padding: "8px 4px", borderBottom: "1px solid var(--line)", color: "inherit" }}>
                   <div style={{ minWidth: 0 }}>
                     <div className="small truncate" style={{ maxWidth: 210 }}>{incident.title}</div>
                     <div className="mono tiny faint">{incident.id} · {incident.status}</div>

@@ -242,7 +242,7 @@ export default function IncidentDetailPage() {
 
                 <Panel title="Containment" icon="shield" guide="incident-containment">
                   {incidentEndpoints.length === 0 ? <div className="small faint">No endpoint assets in scope.</div> : incidentEndpoints.map((endpoint) => (
-                    <div key={endpoint.id} className="row between" style={{ padding: "7px 0", borderBottom: "1px solid rgba(126,180,200,.06)" }}>
+                    <div key={endpoint.id} className="row between" style={{ padding: "7px 0", borderBottom: "1px solid var(--line)" }}>
                       <div className="row" style={{ gap: 7, minWidth: 0 }}>
                         <span className={`status-dot ${endpoint.status}`} />
                         <span className="mono tiny truncate">{endpoint.hostname}</span>
@@ -506,7 +506,7 @@ export default function IncidentDetailPage() {
             <Panel title="Activity log" sub="Every state change on this case" icon="log" flush>
               <div style={{ padding: 12 }}>
                 {activity.length === 0 ? <div className="small faint">No activity recorded yet.</div> : activity.map((entry) => (
-                  <div key={entry.id} className="row-top" style={{ gap: 8, padding: "7px 4px", borderBottom: "1px solid rgba(126,180,200,.06)" }}>
+                  <div key={entry.id} className="row-top" style={{ gap: 8, padding: "7px 4px", borderBottom: "1px solid var(--line)" }}>
                     <span className={`status-dot ${entry.category === "response" ? "isolated" : "online"}`} style={{ marginTop: 5 }} />
                     <div className="grow">
                       <div className="row between"><span className="small">{entry.action}</span><span className="mono tiny faint">{formatDateTime(entry.timestamp)}</span></div>

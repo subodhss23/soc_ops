@@ -208,7 +208,7 @@ export function Donut({
     <div className="donut-wrap">
       <div style={{ position: "relative", width: size, height: size, flexShrink: 0 }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ transform: "rotate(-90deg)" }} role="img" aria-label="Distribution chart">
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(126,180,200,0.09)" strokeWidth={thickness} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth={thickness} />
           {segments.map((segment) => {
             const fraction = total > 0 ? segment.value / total : 0;
             const length = fraction * c;
@@ -282,7 +282,7 @@ export function RadialScore({
   return (
     <div className="score-ring" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ transform: "rotate(-90deg)" }}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(126,180,200,0.1)" strokeWidth={thickness} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth={thickness} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={thickness} strokeDasharray={`${filled} ${c - filled}`} strokeLinecap="round" />
       </svg>
       <div className="score-ring-label">

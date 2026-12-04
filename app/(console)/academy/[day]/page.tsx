@@ -259,7 +259,7 @@ export default function AcademyDayPage() {
           <Panel title="Resources" icon="book" flush>
             <div style={{ padding: 8 }}>
               {plan.resources.map((resource) => (
-                <div key={resource.label} className="row-top" style={{ padding: "7px 6px", borderBottom: "1px solid rgba(126,180,200,.06)", gap: 7 }}>
+                <div key={resource.label} className="row-top" style={{ padding: "7px 6px", borderBottom: "1px solid var(--line)", gap: 7 }}>
                   <Icon name="link" size={12} style={{ color: "var(--accent)", marginTop: 2 }} />
                   <div><div className="small">{resource.label}</div><div className="tiny faint">{resource.hint}</div></div>
                 </div>

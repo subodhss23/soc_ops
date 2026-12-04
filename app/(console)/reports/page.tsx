@@ -55,10 +55,10 @@ export default function ReportsPage() {
   const closedIncidents = incidents.filter((i) => i.status === "closed").sort((a, b) => (b.closedAt ?? "").localeCompare(a.closedAt ?? ""));
   const latestActions = actions.slice(0, 8);
   const dispositionMix = [
-    { label: "Malicious", value: alerts.filter((a) => a.disposition === "malicious").length, color: "#c0523b" },
-    { label: "Suspicious", value: alerts.filter((a) => a.disposition === "suspicious").length, color: "#d79a3b" },
-    { label: "Benign", value: alerts.filter((a) => a.disposition === "benign").length, color: "#7e9d83" },
-    { label: "Policy", value: alerts.filter((a) => a.disposition === "policy-violation").length, color: "#b0816f" },
+    { label: "Malicious", value: alerts.filter((a) => a.disposition === "malicious").length, color: "var(--danger)" },
+    { label: "Suspicious", value: alerts.filter((a) => a.disposition === "suspicious").length, color: "var(--warn)" },
+    { label: "Benign", value: alerts.filter((a) => a.disposition === "benign").length, color: "var(--ok)" },
+    { label: "Policy", value: alerts.filter((a) => a.disposition === "policy-violation").length, color: "var(--violet)" },
   ].filter((segment) => segment.value > 0);
 
   const volume = useMemo(() => {
@@ -157,10 +157,10 @@ Next shift: verify containment, review failed actions, and continue the open obj
 
           <div className="split-equal">
             <Panel title="Alert volume" sub="14-day trend" icon="chart">
-              <StackedBars data={volume} colors={["#c0523b", "#d79a3b", "#7fa3a6"]} height={110} />
+              <StackedBars data={volume} colors={["var(--danger)", "var(--warn)", "var(--info)"]} height={110} />
             </Panel>
             <Panel title="Disposition mix" sub="Closed alerts" icon="scale">
-              <Donut segments={dispositionMix.length ? dispositionMix : [{ label: "No closures", value: 1, color: "#5f7886" }]} size={124} center={alerts.filter((a) => a.status === "closed").length} centerSub="closed" />
+              <Donut segments={dispositionMix.length ? dispositionMix : [{ label: "No closures", value: 1, color: "var(--faint)" }]} size={124} center={alerts.filter((a) => a.status === "closed").length} centerSub="closed" />
             </Panel>
           </div>
 

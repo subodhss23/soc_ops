@@ -2488,16 +2488,16 @@ function buildNetwork(endpoints: Endpoint[], users: User[]): NetworkFlow[] {
 
 function buildDataSources(): DataSource[] {
   return [
-    { id: "edr", name: "Aegis EDR", eventsPerDay: 18420, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "Process, file, registry, network, and module telemetry from 150 endpoints.", retentionDays: 365, color: "#d79a3b" },
-    { id: "identity", name: "Okta / Entra ID", eventsPerDay: 3420, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -2), description: "Sign-ins, MFA, device trust, and directory changes.", retentionDays: 180, color: "#7fa3a6" },
-    { id: "email", name: "Microsoft 365 / Proofpoint", eventsPerDay: 2810, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -3), description: "Message trace, URL clicks, attachments, and mailbox audit.", retentionDays: 90, color: "#b0816f" },
-    { id: "network", name: "Palo Alto NGFW", eventsPerDay: 14200, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "Firewall sessions, DNS, TLS metadata, and URL categories.", retentionDays: 120, color: "#4d9fff" },
-    { id: "dns", name: "Infoblox / Umbrella", eventsPerDay: 9210, health: "degraded", lastEvent: addMinutes(SIM_EPOCH, -18), description: "DNS queries and newly registered domain intelligence.", retentionDays: 90, color: "#7dd3fc" },
-    { id: "cloud", name: "AWS CloudTrail + GuardDuty", eventsPerDay: 5120, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -4), description: "IAM, S3, VPC, and audit events across production accounts.", retentionDays: 365, color: "#7e9d83" },
-    { id: "firewall", name: "Edge Firewall", eventsPerDay: 6100, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "North/south traffic and blocklist hits.", retentionDays: 90, color: "#fb923c" },
-    { id: "siem", name: "Aegis SIEM", eventsPerDay: 31200, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "Correlated detections and normalized event lake.", retentionDays: 365, color: "#7da7b5" },
-    { id: "vulnerability", name: "Tenable / Qualys", eventsPerDay: 620, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -12), description: "Vulnerability findings, EPSS, and asset exposure.", retentionDays: 365, color: "#facc15" },
-    { id: "ai", name: "Aegis AI Gateway", eventsPerDay: 1840, health: "degraded", lastEvent: addMinutes(SIM_EPOCH, -4), description: "AI assistant prompts, tool calls, vector-store access, connector grants, and egress from AI agents.", retentionDays: 180, color: "#b0816f" },
+    { id: "edr", name: "Aegis EDR", eventsPerDay: 18420, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "Process, file, registry, network, and module telemetry from 150 endpoints.", retentionDays: 365, color: "#8fa3b8" },
+    { id: "identity", name: "Okta / Entra ID", eventsPerDay: 3420, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -2), description: "Sign-ins, MFA, device trust, and directory changes.", retentionDays: 180, color: "#6f8fa8" },
+    { id: "email", name: "Microsoft 365 / Proofpoint", eventsPerDay: 2810, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -3), description: "Message trace, URL clicks, attachments, and mailbox audit.", retentionDays: 90, color: "#a08f86" },
+    { id: "network", name: "Palo Alto NGFW", eventsPerDay: 14200, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "Firewall sessions, DNS, TLS metadata, and URL categories.", retentionDays: 120, color: "#6f8fa8" },
+    { id: "dns", name: "Infoblox / Umbrella", eventsPerDay: 9210, health: "degraded", lastEvent: addMinutes(SIM_EPOCH, -18), description: "DNS queries and newly registered domain intelligence.", retentionDays: 90, color: "#6ca3a0" },
+    { id: "cloud", name: "AWS CloudTrail + GuardDuty", eventsPerDay: 5120, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -4), description: "IAM, S3, VPC, and audit events across production accounts.", retentionDays: 365, color: "#7fa58c" },
+    { id: "firewall", name: "Edge Firewall", eventsPerDay: 6100, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "North/south traffic and blocklist hits.", retentionDays: 90, color: "#b06f5f" },
+    { id: "siem", name: "Aegis SIEM", eventsPerDay: 31200, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -1), description: "Correlated detections and normalized event lake.", retentionDays: 365, color: "#7d8b9b" },
+    { id: "vulnerability", name: "Tenable / Qualys", eventsPerDay: 620, health: "healthy", lastEvent: addMinutes(SIM_EPOCH, -12), description: "Vulnerability findings, EPSS, and asset exposure.", retentionDays: 365, color: "#c2a25f" },
+    { id: "ai", name: "Aegis AI Gateway", eventsPerDay: 1840, health: "degraded", lastEvent: addMinutes(SIM_EPOCH, -4), description: "AI assistant prompts, tool calls, vector-store access, connector grants, and egress from AI agents.", retentionDays: 180, color: "#a08f86" },
   ];
 }
 
@@ -2525,10 +2525,10 @@ export interface SeedData {
 
 export function analystProfile(id: string): AnalystProfile {
   const profiles: Record<string, AnalystProfile> = {
-    "alex-mercer": { id: "alex-mercer", name: "Alex Mercer", email: "alex.mercer@aegis.local", role: "Tier 2 Analyst", tier: "Tier 2", initials: "AM", color: "#d79a3b", team: "SOC — Austin", startedAt: addDays(SIM_EPOCH, -180) },
-    "priya-nair": { id: "priya-nair", name: "Priya Nair", email: "priya.nair@aegis.local", role: "Tier 1 Analyst", tier: "Tier 1", initials: "PN", color: "#7e9d83", team: "SOC — London", startedAt: addDays(SIM_EPOCH, -95) },
-    "marcus-cole": { id: "marcus-cole", name: "Marcus Cole", email: "marcus.cole@aegis.local", role: "IR Lead", tier: "Tier 3", initials: "MC", color: "#b0816f", team: "Incident Response", startedAt: addDays(SIM_EPOCH, -420) },
-    "demo-analyst": { id: "demo-analyst", name: "Demo Analyst", email: "demo@aegis.local", role: "Demo Analyst", tier: "Sandbox", initials: "DA", color: "#7fa3a6", team: "Training", startedAt: SIM_EPOCH },
+    "alex-mercer": { id: "alex-mercer", name: "Alex Mercer", email: "alex.mercer@aegis.local", role: "Tier 2 Analyst", tier: "Tier 2", initials: "AM", color: "#8fa3b8", team: "SOC — Austin", startedAt: addDays(SIM_EPOCH, -180) },
+    "priya-nair": { id: "priya-nair", name: "Priya Nair", email: "priya.nair@aegis.local", role: "Tier 1 Analyst", tier: "Tier 1", initials: "PN", color: "#7fa58c", team: "SOC — London", startedAt: addDays(SIM_EPOCH, -95) },
+    "marcus-cole": { id: "marcus-cole", name: "Marcus Cole", email: "marcus.cole@aegis.local", role: "IR Lead", tier: "Tier 3", initials: "MC", color: "#a08f86", team: "Incident Response", startedAt: addDays(SIM_EPOCH, -420) },
+    "demo-analyst": { id: "demo-analyst", name: "Demo Analyst", email: "demo@aegis.local", role: "Demo Analyst", tier: "Sandbox", initials: "DA", color: "#6f8fa8", team: "Training", startedAt: SIM_EPOCH },
   };
   return profiles[id] ?? profiles["alex-mercer"];
 }

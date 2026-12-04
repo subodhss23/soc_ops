@@ -91,10 +91,10 @@ export default function DashboardPage() {
     const counts = { critical: 0, high: 0, medium: 0, low: 0 };
     for (const alert of openAlerts) counts[alert.severity as keyof typeof counts] = (counts[alert.severity as keyof typeof counts] ?? 0) + 1;
     return [
-      { label: "Critical", value: counts.critical, color: "#c0523b" },
-      { label: "High", value: counts.high, color: "#d79a3b" },
-      { label: "Medium", value: counts.medium, color: "#7fa3a6" },
-      { label: "Low", value: counts.low, color: "#5f7886" },
+      { label: "Critical", value: counts.critical, color: "var(--danger)" },
+      { label: "High", value: counts.high, color: "var(--warn)" },
+      { label: "Medium", value: counts.medium, color: "var(--info)" },
+      { label: "Low", value: counts.low, color: "var(--faint)" },
     ];
   }, [openAlerts]);
 
@@ -163,7 +163,7 @@ export default function DashboardPage() {
           >
             <div className="row" style={{ alignItems: "flex-end", gap: 20 }}>
               <div style={{ flex: 1 }}>
-                <StackedBars data={volume} colors={["#c0523b", "#d79a3b", "#7fa3a6"]} height={128} />
+                <StackedBars data={volume} colors={["var(--danger)", "var(--warn)", "var(--info)"]} height={128} />
               </div>
               <div style={{ width: 130 }}>
                 <Donut segments={severityMix} size={116} thickness={10} center={openAlerts.length} centerSub="open" legend={false} />
@@ -197,7 +197,7 @@ export default function DashboardPage() {
                     <tr key={alert.id} className="clickable" onClick={() => setDrawer(alert.id)}>
                       <td style={{ width: 82 }}><SeverityChip severity={alert.severity} /></td>
                       <td>
-                        <div className="table-title truncate" style={{ maxWidth: 330 }}>{alert.title}</div>
+                        <div className="table-title truncate" style={{ maxWidth: 330 }} title={alert.title}>{alert.title}</div>
                         <div className="table-sub">{alert.id} · {alert.source.toUpperCase()} · {alert.confidence}% confidence</div>
                       </td>
                       <td className="mono-cell">{alert.endpointHostname ?? alert.userName ?? "—"}</td>
@@ -287,7 +287,7 @@ export default function DashboardPage() {
                 <div className="page-eyebrow" style={{ marginBottom: 2 }}>SOC Academy · Day {dayPlan.day}</div>
                 <div className="strong" style={{ fontSize: 14, letterSpacing: "-0.02em" }}>{dayPlan.title}</div>
                 <div className="small faint" style={{ marginTop: 3 }}>{dayPlan.focus}</div>
-                <div className="row" style={{ marginTop: 8, gap: 6 }}>
+                <div className="row" style={{ marginTop: 8, gap: 6, flexWrap: "wrap" }}>
                   <Badge tone="accent">{dayPlan.difficulty}</Badge>
                   <Badge>{dayPlan.weekTitle}</Badge>
                   <Badge tone="violet">{dayProg.met}/{dayProg.total} objectives</Badge>
@@ -295,7 +295,7 @@ export default function DashboardPage() {
               </div>
             </div>
             {nextObjective ? (
-              <div style={{ marginTop: 12, padding: "9px 10px", borderRadius: 8, border: "1px dashed rgba(215,154,59,.2)", background: "rgba(215,154,59,.025)" }}>
+              <div style={{ marginTop: 12, padding: "9px 10px", borderRadius: 3, border: "1px solid var(--line-strong)", background: "var(--surface-2)" }}>
                 <div className="mono tiny faint" style={{ marginBottom: 3 }}>NEXT OBJECTIVE</div>
                 <div className="small">{nextObjective.title}</div>
                 <div className="tiny faint" style={{ marginTop: 2 }}>{nextObjective.detail}</div>
@@ -319,7 +319,7 @@ export default function DashboardPage() {
           <Panel title="Live detections" sub="Latest activity · live ingest at 10m, 30m, then every 45m" icon="activity" guide="dashboard-live" actions={<Link href="/logs" className="btn xs ghost">Event lake</Link>}>
             <div className="stack-sm">
               {recent.map((alert) => (
-                <button key={alert.id} className="row-top" style={{ background: "transparent", border: 0, padding: "5px 0", textAlign: "left", borderBottom: "1px solid rgba(126,180,200,.06)" }} onClick={() => setDrawer(alert.id)}>
+                <button key={alert.id} className="row-top" style={{ background: "transparent", border: 0, padding: "5px 0", textAlign: "left", borderBottom: "1px solid var(--line)" }} onClick={() => setDrawer(alert.id)}>
                   <span className={`status-dot ${alert.severity}`} style={{ marginTop: 5 }} />
                   <span className="grow" style={{ minWidth: 0 }}>
                     <span className="truncate" style={{ display: "block", fontSize: 10.5, color: "var(--text)", fontWeight: 500 }}>{alert.title}</span>
@@ -334,7 +334,7 @@ export default function DashboardPage() {
           <Panel title="Top detections" sub="Highest volume rules" icon="shield" flush>
             <div style={{ padding: "4px 8px" }}>
               {detections.slice().sort((a, b) => b.hits - a.hits).slice(0, 5).map((rule) => (
-                <div key={rule.id} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid rgba(126,180,200,.06)" }}>
+                <div key={rule.id} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid var(--line)" }}>
                   <div style={{ minWidth: 0 }}>
                     <div className="truncate" style={{ fontSize: 10.5, color: "var(--text)" }}>{rule.name}</div>
                     <div className="mono tiny faint">{rule.id} · FP {rule.falsePositiveRate}% · {rule.fidelity} fidelity</div>

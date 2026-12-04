@@ -2,7 +2,7 @@
 
 **Review date:** 19 Nov 2026
 **Scope:** Full console — desktop, narrow screens, dark and light modes
-**Final direction:** *Calm command* — the earlier dense, low-noise SOC console. The Industrial/control-room experiment was rejected during review because its visible drafting grid and flat ruled treatment made the product feel more like a diagram than a working operations tool.
+**Current direction:** **WATCHFLOOR** (v3) — see §12. Sections 1–11 are the historical review trail and describe earlier directions (Calm Command, Industrial, Dark Sunset) that were superseded by the v3 redesign. The current palette, typography, shell, and component rules are in `design.md` §7 and `prompts.md` §11.
 
 ---
 
@@ -307,3 +307,69 @@ The primary customer is a novice who has never used a SOC console. The learning 
 ### Evidence
 
 See `public/learn-showcase.png` for onboarding, Mission Control, the Mission Dock, and the debrief treatment. See `public/lessons-showcase.png` for the lesson, retrieval check, shadow replay, and pause point. See `public/assessment-showcase.png` for the readiness assessment, confidence check, result calibration, and portfolio/readiness treatment. See `public/adaptive-drill-showcase.png` for the next-best-action band, drill brief, instant feedback, and drill result coverage.
+
+---
+
+## 12. Third review — WATCHFLOOR (v3, current)
+
+**Review date:** 2 Dec 2026
+**Trigger:** founder review. The Dark Sunset pass scored well on craft but still read as a *dashboard concept*: gold gradients, a giant condensed greeting, six KPI cards, and an orbit graphic on the login page. The brief was blunt: make it look like a serious full working app, not an art-directed mockup. Features stay.
+
+**Decision:** a full visual-system replacement, not another palette tweak. Code name **WATCHFLOOR**.
+
+### What was wrong
+
+| Symptom | Why it read as artificial |
+|---|---|
+| Gold-on-graphite palette | Every action, badge, border, and hover competed in the same warm accent. It felt like a brand skin, not a tool. |
+| Barlow Condensed at 44–62px | Page titles read as landing-page hero type. The console had no quiet hierarchy. |
+| Six bordered KPI cards with sparklines | The generic security-SaaS composition. Metrics were decoration, not a readout. |
+| Orbit login graphic | It explained the brand, not the work. It was the most "mockup" surface in the product. |
+| Gradients, glows, grid overlay | They do not survive an eight-hour shift on a dim laptop, and they made every surface feel staged. |
+
+### What replaced it
+
+- **Graphite + paper.** Neutral charcoal canvas, flat panels, one monochrome primary action (near-white on dark, near-black on light). Steel is the only interactive accent. No gold, no neon cyan, no gradient.
+- **IBM Plex Sans + Mono only.** No display face. Titles 23–29px; panel titles 12.5px; body 13px; tables 12px; metadata 9–10px mono. KPI values use mono and tabular figures.
+- **An open KPI ledger**, not cards. No sparklines in the strip; the chart panel owns the time series.
+- **4px geometry.** Panels 4px, controls 3px, chips 2px. Hairline rules. No glass, no glow, no grid.
+- **A real shell.** Breadcrumb, command search, isolated clock, and a persistent 26px status bar with simulation state, org/watch, store, clock, `⌘K`, and version. This is the single strongest "working app" signal.
+- **A telemetry-transcript login.** The orbit is gone. The left panel now shows a six-line simulated watch-floor feed with severity labels. It explains the product by showing the work.
+- **Feature-surface cleanup.** Assessment/drill hero type was reduced to 20–25px; guide cards, attack graph nodes, lesson questions, and inline legacy colors were brought into the same system.
+
+### Evidence
+
+- Dark and light captured at 390, 720, 900, 1024, 1280, 1440, 1600.
+- No page-level horizontal overflow at any width.
+- At 1280 the dashboard split collapses to one column so the queue does not squeeze; at 1440 the split holds with a 350px rail.
+- Guide and mission dock sit above the new status bar.
+- Legacy palette literals were remapped to the new semantic palette; no gold/cream remains in feature CSS.
+- `npm run typecheck` and `npm run build` pass.
+
+### Scores
+
+| Category | Before (Dark Sunset) | After (WATCHFLOOR) |
+|---|---:|---:|
+| Art direction | 8.5 | 9.0 |
+| Hierarchy | 8.5 | 9.0 |
+| Typography | 8.5 | 9.0 |
+| Color | 8.5 | 8.8 |
+| Motion | 8.5 | 8.8 |
+| State coverage | 9.0 | 9.0 |
+| Responsiveness | 8.5 | 8.8 |
+| Accessibility | 8.5 | 8.8 |
+| Performance | 9.0 | 9.0 |
+| **Weighted** | **8.6** | **8.9** |
+
+The improvement is deliberately small on paper. The important change is categorical: the product no longer reads as a concept. It reads as an instrument someone could be trained on.
+
+### Remaining trade-offs
+
+- Desktop-first for deep investigation; mobile is optimized for triage, reading, approvals, and shift navigation.
+- Dense forensic tables still scroll inside their container at 390px.
+- The CSS carries a legacy override layer. A future pass should compact it into the v3 tokens and delete the superseded palette experiments.
+- Some older `public/*-showcase.png` assets still depict earlier iterations. The README hero is the canonical current image.
+
+### Evidence
+
+See the current `public/readme-command-center.png`, and the screenshots captured during this review in the development record.

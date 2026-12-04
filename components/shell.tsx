@@ -89,6 +89,7 @@ function isActive(pathname: string, href: string) {
 export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const currentNav = NAV.flatMap((group) => group.items).find((item) => isActive(pathname, item.href));
   const profile = useSoc((s) => s.profile);
   const collapsed = useSoc((s) => s.sidebarCollapsed);
   const settings = useSoc((s) => s.settings);
@@ -255,6 +256,9 @@ export function Shell({ children }: { children: ReactNode }) {
             <button className="icon-btn mobile-menu" onClick={() => { setGuideOpen(false); setMobileOpen(true); }} aria-label="Open navigation">
               <Icon name="menu" size={18} />
             </button>
+            <div className="topbar-context" aria-hidden="true">
+              <span>NWL</span><span className="ctx-sep">/</span><span>SOC</span><span className="ctx-sep">/</span><b>{currentNav?.label ?? "Console"}</b>
+            </div>
             <button className="global-search" data-guide="topbar-search" onClick={() => setCommandOpen(true)} aria-label="Open command palette">
               <Icon name="search" size={13} />
               <span>Search hosts, alerts, incidents…</span>
@@ -323,9 +327,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
             <div ref={profileRef} style={{ position: "relative" }}>
               <button className="profile-btn" data-guide="profile" onClick={() => setMenu(menu === "profile" ? null : "profile")} aria-label="Analyst menu">
-                <span className="avatar" style={{ background: profile ? `linear-gradient(145deg, ${profile.color}, ${profile.color}99)` : undefined }}>
-                  {profile?.initials ?? "AM"}
-                </span>
+                <span className="avatar">{profile?.initials ?? "AM"}</span>
                 <span className="profile-meta">
                   <span className="profile-name">{profile?.name ?? "Analyst"}</span>
                   <span className="profile-role">{profile?.role ?? "Tier 2 Analyst"}</span>
@@ -335,7 +337,7 @@ export function Shell({ children }: { children: ReactNode }) {
               {menu === "profile" ? (
                 <div className="menu profile-menu">
                   <div className="profile-menu-head">
-                    <span className="avatar" style={{ background: profile ? `linear-gradient(145deg, ${profile.color}, ${profile.color}99)` : undefined }}>{profile?.initials ?? "AM"}</span>
+                    <span className="avatar">{profile?.initials ?? "AM"}</span>
                     <div>
                       <div className="strong" style={{ fontSize: 12 }}>{profile?.name}</div>
                       <div className="mono tiny faint">{profile?.email}</div>
@@ -359,11 +361,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
         <div className="page" key={pathname}>{children}</div>
 
-        <footer className="app-footer no-print">
-          <span>AEGIS SOC · SIMULATION ENVIRONMENT · NO REAL TELEMETRY</span>
-          <span className="app-footer-credit">Built in California by <b>Subodh</b></span>
-          <span>⌘K COMMAND · G+KEY NAVIGATION</span>
-        </footer>
+        <AppStatusBar />
       </main>
 
       {mobileOpen ? (
@@ -402,6 +400,21 @@ export function Shell({ children }: { children: ReactNode }) {
       <GuidedDemo open={guideOpen} onOpen={() => setGuideOpen(true)} onClose={() => setGuideOpen(false)} />
       <Celebration show={celebrate} />
     </div>
+  );
+}
+
+function AppStatusBar() {
+  const clock = useSoc((s) => s.clock);
+  return (
+    <footer className="app-statusbar no-print" aria-label="Session status">
+      <span className="sb-item"><span className="sb-led" /><span className="sb-strong">SIMULATION</span></span>
+      <span className="sb-item sb-hide-mobile">NORTHWIND LOGISTICS · WATCH A</span>
+      <span className="sb-spacer" />
+      <span className="sb-item sb-hide-mobile">LOCAL-FIRST STORE</span>
+      <span className="sb-item">SIM {clockFromMinutes(clock.minute)} · DAY {String(clock.day).padStart(2, "0")}</span>
+      <span className="sb-item sb-hint">⌘K COMMAND</span>
+      <span className="sb-item sb-hide-mobile">v1.0.0</span>
+    </footer>
   );
 }
 

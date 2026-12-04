@@ -337,7 +337,7 @@ export function AlertDrawer({
                   {process.decodedCommand ? (
                     <div style={{ marginTop: 6 }}>
                       <div className="mono tiny faint" style={{ marginBottom: 4 }}>DECODED</div>
-                      <div className="cmdline" style={{ color: "#ffd7a1" }}>{process.decodedCommand}</div>
+                      <div className="cmdline" style={{ color: "var(--code)" }}>{process.decodedCommand}</div>
                     </div>
                   ) : null}
                 </div>
@@ -452,7 +452,7 @@ export function AlertDrawer({
             ["benign", "Benign — legitimate activity, no threat"],
             ["policy-violation", "Policy violation — unwanted but not malicious"],
           ].map(([value, label]) => (
-            <label key={value} className="row" style={{ padding: "8px 10px", border: `1px solid ${disposition === value ? "rgba(215,154,59,.4)" : "var(--line)"}`, borderRadius: 7, cursor: "pointer", background: disposition === value ? "var(--accent-soft)" : "transparent" }}>
+            <label key={value} className="row" style={{ padding: "8px 10px", border: `1px solid ${disposition === value ? "var(--action)" : "var(--line)"}`, borderRadius: 3, cursor: "pointer", background: disposition === value ? "var(--accent-soft)" : "transparent" }}>
               <input type="radio" name="disposition" checked={disposition === value} onChange={() => setDisposition(value as Disposition)} style={{ accentColor: "var(--accent)" }} />
               <span className="small">{label}</span>
             </label>

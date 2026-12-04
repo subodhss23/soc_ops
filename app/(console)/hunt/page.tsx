@@ -162,7 +162,7 @@ export default function HuntPage() {
               </div>
 
               <Panel title="Event volume" sub="Distribution across the query window" icon="chart">
-                {histogram.length > 0 ? <StackedBars data={histogram} colors={["#c0523b", "#d79a3b", "#7fa3a6"]} height={86} /> : <div className="small faint">No events matched.</div>}
+                {histogram.length > 0 ? <StackedBars data={histogram} colors={["var(--danger)", "var(--warn)", "var(--info)"]} height={86} /> : <div className="small faint">No events matched.</div>}
               </Panel>
 
               <Panel title={summary ? "Aggregated results" : "Results"} sub={`${result.rows.length} rows displayed`} icon="table" flush guide="hunt-results">

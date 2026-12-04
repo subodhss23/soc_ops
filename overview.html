@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>AEGIS SOC — Internal Overview</title>
+<style>
+  :root {
+    --bg: #0a0b0d;
+    --bg-2: #0c0e11;
+    --surface: #101214;
+    --surface-2: #14171a;
+    --line: rgba(226, 232, 240, .085);
+    --line-strong: rgba(226, 232, 240, .18);
+    --text: #ced4da;
+    --strong: #f2f4f6;
+    --muted: #949da7;
+    --faint: #78828d;
+    --accent: #94aac1;
+    --action: #e6e9ec;
+    --danger: #e06155;
+    --warn: #d5a13c;
+    --ok: #7fa58c;
+    --info: #7d9bb5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.6 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 90px; }
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  .top-in { max-width: 1180px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .mark { width: 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 3px; display: grid; place-items: center; color: var(--strong); font: 600 12px/1 "IBM Plex Mono", monospace; }
+  .brand b { display: block; font-size: 13px; letter-spacing: .04em; color: var(--strong); }
+  .brand span { display: block; font: 8px/1.4 "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .badge { margin-left: auto; font: 9px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--warn); color: var(--warn); padding: 6px 8px; border-radius: 2px; }
+  nav.toc { display: flex; gap: 2px 16px; flex-wrap: wrap; padding: 10px 28px; border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 59px; z-index: 9; }
+  nav.toc a { font: 9px/1.4 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); text-decoration: none; }
+  nav.toc a:hover { color: var(--strong); }
+  h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -.035em; color: var(--strong); margin: 46px 0 12px; max-width: 800px; }
+  h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; color: var(--strong); margin: 52px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 14px; letter-spacing: -.005em; color: var(--strong); margin: 24px 0 8px; }
+  p { margin: 0 0 12px; color: var(--text); max-width: 78ch; }
+  .lead { font-size: 15px; color: var(--muted); max-width: 78ch; }
+  .kicker { font: 9px/1.4 "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-top: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 4px; background: var(--surface); padding: 14px; }
+  .card h3 { margin-top: 0; }
+  .card p { font-size: 12.5px; color: var(--muted); margin-bottom: 0; }
+  .kpi { display: flex; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; margin: 18px 0; }
+  .kpi div { flex: 1 1 110px; }
+  .kpi b { display: block; font: 500 24px/1 "IBM Plex Mono", monospace; color: var(--strong); }
+  .kpi span { display: block; margin-top: 5px; font: 8.5px/1.4 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  code, pre { font-family: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+  code { font-size: .9em; color: var(--accent); }
+  pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px; padding: 14px; overflow: auto; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 12px; }
+  th { text-align: left; font: 500 8.5px/1.4 "IBM Plex Mono", monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line-strong); padding: 8px 10px; }
+  td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; color: var(--text); }
+  td b { color: var(--strong); font-weight: 500; }
+  .note { border-left: 2px solid var(--accent); background: var(--surface-2); padding: 11px 13px; border-radius: 0 3px 3px 0; margin: 16px 0; font-size: 12.5px; color: var(--muted); }
+  .note.warn { border-left-color: var(--warn); }
+  .note.danger { border-left-color: var(--danger); }
+  .tag { display: inline-block; font: 8.5px/1 "IBM Plex Mono", monospace; letter-spacing: .05em; border: 1px solid var(--line-strong); color: var(--muted); border-radius: 2px; padding: 4px 6px; margin-right: 4px; }
+  .diagram { background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px; padding: 18px; overflow: auto; }
+  .diagram pre { border: 0; padding: 0; background: transparent; color: var(--muted); }
+  .footer { margin-top: 70px; padding-top: 16px; border-top: 1px solid var(--line); font: 8.5px/1.5 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--strong); }
+  ul, ol { margin: 0 0 14px; padding-left: 20px; color: var(--muted); }
+  li { margin-bottom: 5px; }
+  @media (max-width: 800px) {
+    .grid, .grid.two { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px 60px; }
+    .top-in, nav.toc { padding-left: 16px; padding-right: 16px; }
+    nav.toc { top: 57px; overflow-x: auto; flex-wrap: nowrap; }
+    h1 { margin-top: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="mark">A</div>
+    <div class="brand"><b>AEGIS SOC</b><span>Internal overview · not for users</span></div>
+    <div class="badge">Internal use only</div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#what">What</a>
+  <a href="#who">Who</a>
+  <a href="#how">How it works</a>
+  <a href="#screens">Screens</a>
+  <a href="#data">Data</a>
+  <a href="#learning">Learning</a>
+  <a href="#design">Design</a>
+  <a href="#stack">Stack</a>
+  <a href="#money">Money</a>
+  <a href="#security">Security</a>
+  <a href="#ops">Ops</a>
+  <a href="#risks">Risks</a>
+  <a href="#docs">Docs</a>
+</nav>
+
+<main class="wrap">
+
+  <div class="kicker">Internal technical &amp; product overview · v1.0 · 2026-12-02</div>
+  <h1>A working SOC console that is actually a classroom.</h1>
+  <p class="lead">Aegis SOC is a local-first security operations simulator. The learner works a living enterprise — 150 endpoints, 60 identities, 325+ alerts, eight intrusions — and the console validates what they actually did. This file is the map for whoever works on it next. It is not served by the app and must never be linked from the product.</p>
+
+  <div class="kpi">
+    <div><b>150</b><span>Endpoints</span></div>
+    <div><b>60</b><span>Identities</span></div>
+    <div><b>325+</b><span>Alerts seeded</span></div>
+    <div><b>46</b><span>Detection rules</span></div>
+    <div><b>8</b><span>Intrusions</span></div>
+    <div><b>30</b><span>Academy shifts</span></div>
+    <div><b>20</b><span>Lessons &amp; replays</span></div>
+  </div>
+
+  <h2 id="what">1. What this is</h2>
+  <p>A flight simulator for security operations. The unit is a shift, not a lesson. The learner triages a queue, investigates a process tree, contains an incident, hunts a beacon, and writes a handover. The screens are the curriculum. The evidence trail is the proof.</p>
+  <p><b>It is not</b> a real EDR, XDR, SIEM, or SOAR product. It does not connect to endpoints, mailboxes, identity providers, or firewalls. There is no real malware. The label is on the login page and in the status bar: <span class="tag">SIMULATION</span><span class="tag">NO REAL TELEMETRY</span>.</p>
+  <div class="note"><b>Why this exists:</b> most security training produces people who can pass a quiz and freeze in front of a queue. The gap is reps under realistic uncertainty, with a debrief and a record of the decision. AEGIS makes the console itself the classroom.</div>
+
+  <h2 id="who">2. Who it is for</h2>
+  <table>
+    <thead><tr><th>Audience</th><th>Job to be done</th><th>What they use</th></tr></thead>
+    <tbody>
+      <tr><td><b>Career switcher</b> (primary)</td><td>Do the job before someone pays them to do it</td><td>Learning path, missions, guided lessons, debriefs, portfolio</td></tr>
+      <tr><td><b>Tier 1 analyst</b></td><td>Practice the decisions a real queue rushes</td><td>Queue, endpoint forensics, drills, sandbox</td></tr>
+      <tr><td><b>IR lead / trainer</b></td><td>Prove readiness before an incident</td><td>Academy, reports, readiness, ATT&amp;CK coverage, assessment</td></tr>
+      <tr><td><b>Demo visitor</b></td><td>Understand the product in 90 seconds</td><td>Guide, Demo Analyst, free shifts</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="how">3. How it works</h2>
+  <div class="diagram"><pre>
+  NOTICE ──▶ ORIENT ──▶ INVESTIGATE ──▶ DECIDE ──▶ ACT ──▶ DOCUMENT
+    │           │             │              │          │          │
+  queue      entities      evidence       disposition  contain    note
+  incidents  pivots        query/lake     confidence   playbook   handover
+  live feed  graph         sandbox        MITRE        ledger     portfolio
+</pre></div>
+  <p>Every route maps to one of the six moves. The learner is never asked to read a definition before they can act. The Mission Dock repeats the current step; the debrief names one strength and one correction.</p>
+
+  <h3>Deterministic by design</h3>
+  <p>All telemetry comes from a fixed seed and a seeded PRNG. The same build produces the same enterprise, the same alert IDs, the same process hashes. That makes lessons, screenshots, tests, and replays stable. There is no real-time randomness in the domain data.</p>
+
+  <h3>The clock and live ingest</h3>
+  <p>One real second is one simulated minute at 1×; 4× and 16× exist. New data enters at simulated minute 10, then 30, then every 45 minutes: alerts, a correlated incident, an endpoint, event-lake rows, flows, email, identity, vulnerabilities, detection hits, a notification. The clock is isolated so ticks never re-render the page.</p>
+
+  <h2 id="screens">4. The screens</h2>
+  <table>
+    <thead><tr><th>Route</th><th>What it is</th><th>Core interaction</th></tr></thead>
+    <tbody>
+      <tr><td><code>/login</code></td><td>Access terminal with a simulated watch-floor transcript</td><td>Pick an analyst, enter</td></tr>
+      <tr><td><code>/learn</code></td><td>Onboarding, Mission Control, adaptive next action</td><td>Build a path, start a mission</td></tr>
+      <tr><td><code>/dashboard</code></td><td>Shift brief: open KPI ledger, volume, queue, academy, live detections</td><td>Start/pause shift, hunt</td></tr>
+      <tr><td><code>/alerts</code></td><td>Queue with saved views and an evidence-first drawer</td><td>Triage, escalate, close</td></tr>
+      <tr><td><code>/incidents/[id]</code></td><td>Case workbench: narrative, graph, storyline, playbooks, response</td><td>Contain, run SOAR, close</td></tr>
+      <tr><td><code>/endpoints/[id]</code>, <code>/processes/[id]</code></td><td>Fleet + process tree + deep dive + live response</td><td>Kill, quarantine, isolate, collect</td></tr>
+      <tr><td><code>/sandbox</code></td><td>Detonation report: behavior, files, callbacks, signatures</td><td>Block, intel, pivot, hunt</td></tr>
+      <tr><td><code>/hunt</code>, <code>/logs</code></td><td>KQL-shaped query surface + event lake</td><td>Query, save, export, promote</td></tr>
+      <tr><td><code>/detections</code></td><td>Rule inventory, FP rate, fidelity, coverage</td><td>Enable, review, tune</td></tr>
+      <tr><td><code>/playbooks</code></td><td>SOAR runbooks, approvals, execution history</td><td>Run, approve, inspect</td></tr>
+      <tr><td><code>/intel</code>, <code>/vulnerabilities</code></td><td>IOCs, actors, CVEs, exposure</td><td>Pivot, prioritise</td></tr>
+      <tr><td><code>/identity</code>, <code>/email</code>, <code>/network</code></td><td>Supporting signals that turn an alert into a story</td><td>Pivot, contain</td></tr>
+      <tr><td><code>/response</code></td><td>Auditable containment ledger</td><td>Review status, blast radius</td></tr>
+      <tr><td><code>/reports</code></td><td>Handover, readiness, coverage, executive brief</td><td>Copy/export handover</td></tr>
+      <tr><td><code>/academy</code>, <code>/academy/[day]</code></td><td>30-shift map and day plan</td><td>Start a shift, meet objectives</td></tr>
+      <tr><td><code>/settings</code></td><td>Theme, density, motion, simulation, reset</td><td>Control the workspace</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="data">5. How the data works</h2>
+  <h3>Simulation state</h3>
+  <p>A single external store (<code>useSyncExternalStore</code>) holds profile, learning, alerts, incidents, endpoints, users, detections, playbooks, intel, vulnerabilities, emails, network, sources, response actions, progress, academy, clock, settings, audit, activity, notifications, hunts, live events, and process state. Selectors subscribe to slices.</p>
+  <h3>Persistence</h3>
+  <pre>localStorage key: aegis.soc.state.v1
+version gate:     VERSION in lib/store.ts
+writes:           debounced
+reset:            academy only | full simulation
+corrupt blob:     deterministic seed fallback</pre>
+  <h3>Core entities</h3>
+  <table>
+    <thead><tr><th>Entity</th><th>Contents</th><th>Links</th></tr></thead>
+    <tbody>
+      <tr><td><b>Endpoint</b></td><td>Host, OS, risk, agent, isolation, exposure, tags</td><td>alerts, processes, incidents, CVEs</td></tr>
+      <tr><td><b>Process</b></td><td>Ancestry, command line, hashes, signer, behavior</td><td>endpoint, flows, detections</td></tr>
+      <tr><td><b>Alert</b></td><td>Severity, confidence, SLA, source, MITRE, status, disposition</td><td>endpoint/user, incident, rule</td></tr>
+      <tr><td><b>Incident</b></td><td>Narrative, timeline, scope, tasks, evidence, response</td><td>alerts, assets, playbooks</td></tr>
+      <tr><td><b>Detection</b></td><td>Logic, hits, FP rate, fidelity, coverage</td><td>alerts, techniques</td></tr>
+      <tr><td><b>Playbook</b></td><td>Steps, integrations, approvals, success rate</td><td>incident, executions</td></tr>
+      <tr><td><b>IOC</b></td><td>Type, value, confidence, sightings, campaign</td><td>alerts, hunts, sandbox</td></tr>
+      <tr><td><b>Response action</b></td><td>Action, target, status, blast radius, reversibility</td><td>endpoint/user/incident</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Production schema</b> is in <code>technical_architect.md</code> §10: accounts, entitlements, progress, mission_runs, assessments, drills, portfolio_items, audit_events, subscriptions. One Postgres server, one database per app, app-owned tables only.</div>
+
+  <h2 id="learning">6. The learning layer</h2>
+  <div class="grid">
+    <div class="card"><h3>Missions</h3><p>Named outcome, why-now, success criteria, steps, hints. Steps validate from real evidence, not page visits. Debrief: strength, correction, next drill, interview sentence.</p></div>
+    <div class="card"><h3>Lessons &amp; replays</h3><p>One concept, one live example, one retrieval check. Shadow replays pause at a decision; they never mutate live state.</p></div>
+    <div class="card"><h3>Assessment</h3><p>Eight scenarios, no hints, confidence required. Results show calibration, not just a score.</p></div>
+    <div class="card"><h3>Drills</h3><p>Five questions weighted to the weakest skill; instant feedback; evidence update; reweight next time.</p></div>
+    <div class="card"><h3>Portfolio</h3><p>Markdown export: path, readiness, skills, assessments, missions, lessons, tool mapping, interview statements.</p></div>
+    <div class="card"><h3>Tool fluency</h3><p>Every path maps to Falcon, Singularity, XSIAM, Splunk, and Sentinel. The point is to walk into theirs.</p></div>
+  </div>
+  <p>The academy is 30 shifts across Foundations, Investigation, Response, and Mastery. Week 1 and 2 are deliberately EDR/SIEM-heavy; later days require SOAR playbooks and approvals. Completing from the endpoint console alone is not possible.</p>
+
+  <h2 id="design">7. Design — WATCHFLOOR</h2>
+  <p>The first design looked like a security dashboard concept: gold gradients, giant condensed greetings, glowing KPI cards, an orbit login. It was rejected as artificial. <b>WATCHFLOOR</b> is a working instrument: graphite and paper, IBM Plex Sans + Mono, hairline rules, flat surfaces, 4px corners, one monochrome primary action.</p>
+  <div class="grid">
+    <div class="card"><h3>Dark</h3><p><code>#0a0b0d</code> canvas, <code>#101214</code> panels, <code>#e6e9ec</code> primary action, steel <code>#94aac1</code> accent. Severity: red, amber, steel, grey.</p></div>
+    <div class="card"><h3>Light</h3><p><code>#f3f3f0</code> paper, white panels, ink <code>#262c33</code>, near-black action <code>#11161b</code>. Same semantics, not an inversion.</p></div>
+    <div class="card"><h3>Structure</h3><p>52px top bar with breadcrumb, 26px status bar, 236px rail, 42px panel headers, 40px table rows, 12px table text, 9–10px mono metadata.</p></div>
+  </div>
+  <p>No gold. No neon cyan. No glassmorphism. No background grid. No 60px hero. The largest title is 29px. Read the full system in <code>design.md</code> §7 and <code>prompts.md</code> §11.</p>
+
+  <h2 id="stack">8. Stack and code map</h2>
+  <div class="grid two">
+    <div class="card"><h3>Runtime</h3><p>Next.js 16.4.6 App Router, React 19.3, TypeScript strict. No UI or chart library. Custom SVG icons and charts. Hand-written CSS.</p></div>
+    <div class="card"><h3>State</h3><p>Custom external store + <code>useSyncExternalStore</code>, selector-scoped. localStorage, schema versioned, debounced. Clock isolated.</p></div>
+  </div>
+  <pre>lib/seed.ts          deterministic enterprise + scenarios
+lib/store.ts         state, actions, persistence, clock, ingest
+lib/types.ts         domain types
+lib/curriculum.ts    30 academy days
+lib/learning.ts      paths + missions
+lib/lessons.ts       guided lessons + replays
+lib/assessment.ts    readiness questions
+lib/drill.ts         drill bank
+lib/query.ts         KQL-shaped engine (no eval)
+lib/scoring.ts       readiness, coverage, day progress
+lib/mitre.ts         ATT&amp;CK tactics/techniques
+components/shell.tsx chrome, nav, command palette, status bar
+components/ui.tsx    panels, KPI, buttons, chips, tables
+components/charts.tsx SVG charts
+components/guide.tsx guided demo + screen reference
+components/mission-dock.tsx persistent mission step</pre>
+
+  <h2 id="money">9. How it makes money</h2>
+  <table>
+    <thead><tr><th>Plan</th><th>Price</th><th>Includes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Free</b></td><td>$0</td><td>Demo, Days 1–3, queue, one incident, one hunt, one detonation, guide</td></tr>
+      <tr><td><b>Pro</b></td><td>$24/mo or $199/yr</td><td>All 30 shifts, 20 lessons/replays, assessment, drills, portfolio, full library</td></tr>
+      <tr><td><b>Team</b></td><td>$59/seat/mo</td><td>Pro + manager readiness, cohort coverage, onboarding paths, invoice billing</td></tr>
+      <tr><td><b>Trial</b></td><td>7 days</td><td>Full Pro, no card</td></tr>
+    </tbody>
+  </table>
+  <p>The paywall lands after Day 3. No fake countdown, no hidden cancel. The free demo remains open. Infra is cheap because the simulation is client-side; the server owns identity, entitlement, sync, payments, and analytics. Target gross margin &gt; 92%.</p>
+  <p>Funnel: content/SEO and community → free demo → Day 1–3 → paywall → Pro → portfolio share → referral. Team plan is sold to trainers on readiness evidence, not on features.</p>
+
+  <h2 id="security">10. Security &amp; trust</h2>
+  <ul>
+    <li>All organizations, people, domains, hashes, and infrastructure are fictional. No malware is included or executed.</li>
+    <li>Response actions only mutate simulated state. No connection to a real endpoint.</li>
+    <li>Local-first build has no server, secrets, analytics, or payment code. That changes in the production phase.</li>
+    <li>Production: Google OIDC, HTTP-only cookies, server-side entitlement, Stripe webhook signature verification, parameterized SQL, least-privilege Postgres, rootless Podman, TLS/HSTS/CSP at Caddy.</li>
+    <li>Analytics allowlist only; no notes, hostnames, hashes, or emails.</li>
+    <li>OWASP Top 10 mapping and release checklist in <code>security.md</code>.</li>
+  </ul>
+  <div class="note warn"><b>Do not deploy the local-first build as a paid product.</b> There is no server-side entitlement. Provision Postgres/OIDC/Stripe first, then turn on the paywall.</div>
+
+  <h2 id="ops">11. Run, test, deploy</h2>
+  <pre>cd soc_ops
+npm install
+npm run dev        # http://localhost:3010
+npm run typecheck
+npm run build</pre>
+  <p>Sign in with Alex Mercer / Priya Nair / Marcus Cole / Demo Analyst. Password is prefilled and not validated. New learners land on <code>/learn</code>.</p>
+  <p>Production: AlmaLinux 9 + rootless Podman + Caddy + Postgres. Exact commands, env vars, Google/Stripe/PostHog steps, backups, upgrades, and rollback are in <code>production.md</code>. The app binds <code>127.0.0.1:3010</code>; Caddy terminates TLS.</p>
+
+  <h2 id="risks">12. Risks and open questions</h2>
+  <table>
+    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>"It's just a simulation"</td><td>Lean in: deterministic, safe, repeatable, evidence trail. The demo proves the difference.</td></tr>
+      <tr><td>Design looks like every security dashboard</td><td>WATCHFLOOR. The console is the brand; publish the design reasoning.</td></tr>
+      <tr><td>Content ages</td><td>Quarterly threat packs, versioned seed, content changelog.</td></tr>
+      <tr><td>Local-only progress</td><td>Account sync in Phase 4; export/reset available today.</td></tr>
+      <tr><td>Denial of learning value</td><td>Assessment + drills + portfolio are the evidence, not completion badges.</td></tr>
+      <tr><td>Real PII entering notes</td><td>Warn, allowlist analytics, never send free text to PostHog, deletion path.</td></tr>
+    </tbody>
+  </table>
+  <p>Open: cohort vs self-paced; team view route; keep demo profiles in production; content version migration; user-authored hunts; first vertical expansion (healthcare vs OT).</p>
+
+  <h2 id="docs">13. Read these next</h2>
+  <table>
+    <thead><tr><th>File</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><code>prompts.md</code></td><td>Master the product vision, audience, world, screens, voice, WATCHFLOOR direction, money, build plan.</td></tr>
+      <tr><td><code>prd.md</code></td><td>Requirements and acceptance criteria.</td></tr>
+      <tr><td><code>technical_architect.md</code> / <code>architecture.md</code></td><td>How the app is built, data model, store, seed, query engine.</td></tr>
+      <tr><td><code>design.md</code></td><td>The current design system, tokens, layout, motion.</td></tr>
+      <tr><td><code>design-review.md</code></td><td>What was rejected and why.</td></tr>
+      <tr><td><code>user_stories.md</code></td><td>Journeys, acceptance criteria, failure paths.</td></tr>
+      <tr><td><code>tests.md</code></td><td>Test strategy, cases, release gate.</td></tr>
+      <tr><td><code>features_backlogs.md</code></td><td>Shipped / partial / next / refused.</td></tr>
+      <tr><td><code>instructions.md</code></td><td>Install, run, test, reset, troubleshoot.</td></tr>
+      <tr><td><code>production.md</code></td><td>AlmaLinux + Podman deployment with Postgres, TLS, backups, rollback.</td></tr>
+      <tr><td><code>marketing.md</code></td><td>Segments, positioning, channels, pricing, launch.</td></tr>
+      <tr><td><code>security.md</code></td><td>Threat model, OWASP Top 10, controls, release checklist.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    Internal use only · do not serve from the application · do not link from the product · Aegis SOC v1.0
+  </div>
+</main>
+</body>
+</html>

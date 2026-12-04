@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 
-const COLORS = ["#d79a3b", "#7e9d83", "#b0816f", "#7fa3a6", "#c0523b", "#a9442e"];
+const COLORS = ["#e6e9ec", "#94aac1", "#7fa58c", "#d5a13c", "#e06155", "#a4948a"];
 
 export function Celebration({ show }: { show: boolean }) {
   if (!show) return null;

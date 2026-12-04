@@ -11,6 +11,7 @@ export default function LoginPage() {
   const router = useRouter();
   const hydrated = useSoc((s) => s.hydrated);
   const profile = useSoc((s) => s.profile);
+  const theme = useSoc((s) => s.settings.theme);
   const [selected, setSelected] = useState("alex-mercer");
   const [password, setPassword] = useState("aegis-demo");
   const [busy, setBusy] = useState(false);
@@ -18,6 +19,10 @@ export default function LoginPage() {
   useEffect(() => {
     hydrateStore();
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     if (hydrated && profile) router.replace("/learn");
@@ -54,28 +59,23 @@ export default function LoginPage() {
             console modeled on CrowdStrike Falcon, SentinelOne Singularity, and Cortex XSIAM.
           </p>
 
-          <div className="orbit" aria-hidden="true">
-            <div className="orbit-ring" />
-            <div className="orbit-core"><AegisMark size={42} /></div>
-            {[
-              { left: "47%", top: "6%", kind: "ok", label: "EP-014 · beacon" },
-              { left: "86%", top: "24%", kind: "mal", label: "C2 185.234.72.19" },
-              { left: "90%", top: "68%", kind: "mal", label: "LSASS dump" },
-              { left: "56%", top: "90%", kind: "ok", label: "IAM anomaly" },
-              { left: "14%", top: "74%", kind: "ok", label: "S3 exfil" },
-              { left: "6%", top: "38%", kind: "ok", label: "Shadow copy" },
-              { left: "26%", top: "16%", kind: "mal", label: "Invoice.docm" },
-            ].map((node, index) => (
-              <div key={node.label}>
-                <span
-                  className={`orbit-node ${node.kind}`}
-                  style={{ left: node.left, top: node.top, animationDelay: `${index * 0.3}s` }}
-                />
-                <span className="orbit-label" style={{ left: `calc(${node.left} + 13px)`, top: `calc(${node.top} - 5px)` }}>
-                  {node.label}
-                </span>
-              </div>
-            ))}
+          <div className="login-console" aria-label="Simulated watch-floor telemetry">
+            <div className="login-console-head">
+              <span className="dots"><span /><span /><span /></span>
+              <span>northwind / watch-a / ingest</span>
+              <span>TLP:CLEAR</span>
+            </div>
+            <div className="login-console-body" role="img" aria-label="A sample of the simulated alert stream">
+              <div className="login-console-line"><span className="t">08:00:04</span><span className="src">shift</span><span className="msg">open — A. Mercer · Tier 2 · ATP</span><span className="sev info">INFO</span></div>
+              <div className="login-console-line"><span className="t">08:02:11</span><span className="src">edr</span><span className="msg">DNS queries with high entropy · SRV-DC-RTM-02</span><span className="sev crit">CRIT</span></div>
+              <div className="login-console-line"><span className="t">08:03:47</span><span className="src">id</span><span className="msg">service account interactive logon · WEB-EDGE-073</span><span className="sev high">HIGH</span></div>
+              <div className="login-console-line"><span className="t">08:05:02</span><span className="src">net</span><span className="msg">C2 beacon observed · 185.234.72.19</span><span className="sev crit">CRIT</span></div>
+              <div className="login-console-line"><span className="t">08:06:33</span><span className="src">email</span><span className="msg">macro document delivered · invoice_Q4.docm</span><span className="sev high">HIGH</span></div>
+              <div className="login-console-line"><span className="t">08:08:10</span><span className="src">cloud</span><span className="msg">role trust policy changed · prod-iam</span><span className="sev info">INFO</span></div>
+            </div>
+            <div className="login-console-foot">
+              <span className="sim-dot" /> stream idle until sign-in · 9 sources · 150 endpoints
+            </div>
           </div>
 
           <div className="login-stats">
@@ -93,6 +93,13 @@ export default function LoginPage() {
       </section>
 
       <section className="login-panel">
+        <div className="login-panel-brand">
+          <span className="brand-mark"><AegisMark size={19} /></span>
+          <div>
+            <b>AEGIS SOC</b>
+            <span>Security operations simulator</span>
+          </div>
+        </div>
         <div className="login-card">
           <div className="page-eyebrow"><Icon name="lock" size={11} /> Secure analyst access</div>
           <h2>Enter the SOC</h2>
@@ -110,7 +117,7 @@ export default function LoginPage() {
               onClick={() => setSelected(analyst.id)}
               type="button"
             >
-              <span className="avatar" style={{ background: `linear-gradient(145deg, ${analyst.color}, ${analyst.color}99)` }}>{analyst.initials}</span>
+              <span className="avatar">{analyst.initials}</span>
               <span>
                 <span className="name" style={{ display: "block" }}>{analyst.name}</span>
                 <span className="role" style={{ display: "block" }}>{analyst.role} · {analyst.team}</span>

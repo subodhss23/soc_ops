@@ -217,7 +217,7 @@ export default function EndpointsPage() {
           <Panel title="Highest risk" sub="Review before the queue" icon="alert" flush guide="endpoints-risk">
             <div style={{ padding: "4px 8px" }}>
               {topRisk.map((endpoint) => (
-                <Link key={endpoint.id} href={`/endpoints/${endpoint.id}`} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid rgba(126,180,200,.06)", color: "inherit" }}>
+                <Link key={endpoint.id} href={`/endpoints/${endpoint.id}`} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid var(--line)", color: "inherit" }}>
                   <span style={{ minWidth: 0 }}>
                     <span className="truncate" style={{ display: "block", fontSize: 10.5 }}>{endpoint.hostname}</span>
                     <span className="mono tiny faint">{endpoint.id} · {endpoint.openAlerts} alerts</span>

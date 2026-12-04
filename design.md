@@ -350,24 +350,91 @@ The defining view of the product. A process record includes:
 
 ---
 
-## 7. Visual design language
+## 7. Visual design language — WATCHFLOOR (v3, current)
 
-**Concept:** *calm command.* Dense, legible, expensive-looking — closer to a flight deck than a movie hacker screen. Low-glare, warm-neutral, and deliberately restrained. No gratuitous neon, no illegible microtext.
+> This section supersedes the earlier "calm command" / Dark Sunset direction. The v3 redesign replaced the gold-on-teal palette, the condensed display type, and the card-based KPI row after review. The reasoning is recorded in `design-review.md` and `prompts.md` §11.
 
-- **Palette (Dark Sunset):** low-glare deep teal-graphite canvas `#0c191b`; warm cream text `#f2ead4`; muted gold action `#d79a3b`; rust critical `#c0523b`; sage healthy `#7e9d83`; muted steel-teal information `#7fa3a6`. Light mode translates the same semantic system onto tinted drafting paper, not pure white.
-- **Typography:** **Barlow Condensed** for page titles, KPI numerals, and section headings; **IBM Plex Sans** for prose and controls; **IBM Plex Mono** for identifiers, hashes, command lines, timestamps, and micro-labels. No Inter, Roboto, Open Sans, or system-ui as primary.
-- **Structure:** 8px spacing grid; 1px low-contrast rules; layered surfaces; 10–14px radii; restrained shadows. KPI metrics form an open ruled ledger rather than a row of boxed cards.
-- **Data display:** tables are first-class; numbers tabular; severity shown with color + label + icon (never color alone).
-- **Motion:** 120–200ms ease transitions; row reveal; drawer slide; subtle pulse only for live/critical. Respect `prefers-reduced-motion`.
-- **Iconography:** custom 1.5px stroke SVG set, consistent geometry.
-- **Density:** comfortable by default, compact toggle in settings.
-- **Accessibility:** WCAG AA contrast targets, visible focus rings, semantic tables, keyboard operable dialogs, reduced-motion support.
+**Concept:** *WATCHFLOOR.* A serious internal tool used by people on shift. Graphite and paper, hairline rules, tabular figures, monospaced metadata, flat surfaces. Closer to a flight deck, a terminal, or a well-made industrial instrument than to a SaaS marketing page. The nerd delight is in the details an analyst recognizes — status bar, breadcrumb, ATT&CK IDs, audit ledgers, a real clock — not in gradients.
 
-### Signature screens
-1. **Command Center** — an asymmetric grid of KPI tiles, a large threat-volume chart, and a prioritized worklist.
-2. **Endpoint Process Tree** — the hero investigation surface: ancestry spine, verdict chips, inline telemetry.
-3. **Incident Storyline** — a vertical attack chain that reads like a narrative.
-4. **Academy Shift** — a focused training cockpit that overlays objectives on the real console.
+### 7.1 Palette
+
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--bg` | `#0a0b0d` | `#f3f3f0` | Canvas |
+| `--bg-2` | `#0c0e11` | `#ededE9` | Rails, top bar |
+| `--surface` | `#101214` | `#ffffff` | Panels, drawers |
+| `--surface-2` | `#14171a` | `#fafaf7` | Table headers, menus |
+| `--surface-3` | `#191d22` | `#f1f1ed` | Hover, selected fields |
+| `--line` | `rgba(226,232,240,.085)` | `rgba(15,23,32,.10)` | Hairline rules |
+| `--text` | `#ced4da` | `#262c33` | Body |
+| `--text-strong` | `#f2f4f6` | `#0c1116` | Titles, values |
+| `--muted` | `#949da7` | `#5b646e` | Secondary |
+| `--faint` | `#78828d` | `#68717b` | Metadata |
+| `--accent` | `#94aac1` | `#3b5c7a` | Links, focus, active rails |
+| `--action` | `#e6e9ec` | `#11161b` | Primary button, selection |
+| `--danger` | `#e06155` | `#af342b` | Critical |
+| `--warn` | `#d5a13c` | `#8a6412` | High / warning |
+| `--info` | `#7d9bb5` | `#3c6285` | Medium / informational |
+| `--ok` | `#7fa58c` | `#396b4d` | Healthy, benign |
+
+Rules:
+
+- No gold, no neon cyan, no purple/indigo gradient. Color is reserved for severity, source, health, and interaction.
+- The primary action is monochrome — near-white on dark, near-black on light. There is one filled primary action per state.
+- Secondary actions are hairline outlines. Tertiary actions are ghosts.
+- Status always has a label and a position; never hue alone.
+
+### 7.2 Typography
+
+- **IBM Plex Sans** (400/500/600) for UI, prose, and titles.
+- **IBM Plex Mono** (400/500) for identifiers, hashes, command lines, timestamps, KPI values, table headers, and micro-labels.
+- No display face. Page titles are `clamp(23px, 2.1vw, 29px)` at 600 with `-0.022em` tracking. Panel titles 12.5px. Body 13px/1.5. Tables 12px. Metadata 9–10px mono uppercase.
+- KPI values are 27px mono with tabular numerals. They are data, not poster numbers.
+- No large condensed greeting as the page's primary hierarchy. The greeting on Command Center is a 29px line, not a 60px hero.
+
+### 7.3 Structure
+
+- 4px spacing grid. 1px low-contrast rules. Flat surfaces. 4px panel radii, 3px control radii, 2px chips. No glassmorphism, no glow, no background grid.
+- Rail: 236px expanded, 220px at ≤1080, 78px icon rail at ≤900, sheet at ≤720.
+- Top bar: 52px with breadcrumb (`NWL / SOC / page`), command search, clock, Guide, notifications, theme, profile.
+- Status bar: 26px fixed at the bottom — simulation state, org/watch, local store, simulated clock, `⌘K`, version. The mission dock and guide panels sit above it.
+- Panels: one hairline border, 42px header, no shadow. Open KPI ledger strip instead of six boxes.
+- Tables: 12px text, 40px rows, 8.5px mono uppercase headers. Dense forensic tables scroll inside their container.
+- Drawers: full-height evidence surface, 1px border. Modals: 6px radius, one shadow.
+- Login: a flat access page with a simulated watch-floor transcript, not an orbit graphic.
+
+### 7.4 Data display
+
+- Tables are first-class. Numbers are tabular. Severity is color + label + position.
+- Charts: flat bars, thin muted grid, mono axis labels. No gradients or glow.
+- Sparklines are removed from the KPI strip; the chart panel owns the time series.
+- ATT&CK matrices and process trees stay data-dense and readable at a glance.
+
+### 7.5 Motion
+
+- 120–180ms ease-out; motion explains state, not decoration.
+- Count-up only for values changed by an action.
+- Confetti only after a completed day or closed incident, 2.4 seconds, disabled under reduced motion.
+- The simulation clock is isolated and does not re-render the page.
+
+### 7.6 Accessibility
+
+- WCAG AA contrast targets. `--faint` was lifted after review because 8.5px metadata is only acceptable when it is readable.
+- Focus is a 1px action-colored outline, offset 2px; the command palette suppresses the inner focus ring.
+- Every icon-only control has an accessible label and a tooltip.
+- 390px to 1600px tested. No horizontal page overflow.
+- Every destructive action confirms blast radius and reversibility.
+- Light and dark modes are both first-class, not an inversion.
+
+### 7.7 Signature screens
+
+1. **Command Center** — open KPI ledger, stacked alert volume, severity donut, prioritized worklist, academy card, live detections.
+2. **Alert Queue** — dense ledger with saved views, evidence-first drawer, dispositions.
+3. **Endpoint Process Tree** — the deepest investigation surface: ancestry spine, verdict chips, inline telemetry.
+4. **Incident Workbench** — storyline, ATT&CK attack graph, response playbooks, audit.
+5. **Sandbox** — detonation report with behavior chain and signatures.
+6. **Academy** — 30-day shift map with active/locked day cards and a readiness strip.
+7. **Status bar** — the small always-on chrome that makes the product feel operated rather than demoed.
 
 ---
 
@@ -422,7 +489,7 @@ A learner at 100% readiness should be able to explain, for any alert: what fired
 - **Demo Analyst onboarding:** a first-run invitation offers a short guided path or solo exploration. Dismissal and step progress are stored locally.
 - **Two modes:** *Guided path* is a 17-step chaptered tour across orientation, triage, investigation, detonation, response, hunting, and the academy. *This screen* is a browsable reference for every annotated tab, button, table, and panel on the current route.
 - **Mechanism over labels:** each stop explains what the control is, how it works, and what decision it supports. Steps can navigate to a route, activate a tab, open a drawer or live shell, and highlight the exact DOM target.
-- **Non-blocking:** the guide card floats beside the work; targets receive a gold outline but remain interactive. `←`/`→` move, Escape closes, and the guide never hides required information.
+- **Non-blocking:** the guide card floats beside the work; targets receive an action-colored outline but remain interactive. `←`/`→` move, Escape closes, and the guide never hides required information.
 - **Discoverability:** a persistent top-bar Guide control is available to every profile; the Demo Analyst gets a stronger launcher and an explicit onboarding invitation.
 - **Coverage:** Command Center, Alert Queue, Incidents and attack graph, Endpoints and process forensics, Live shell, Sandbox, Threat Hunt, Academy, Detections, Playbooks, Response, Reports, Settings, plus global navigation and the command palette.
 
@@ -506,8 +573,8 @@ A learner at 100% readiness should be able to explain, for any alert: what fired
 - Assessment mode is separate from guided/assisted/solo mission play.
 
 **Footer**
-- Persistent console footer: simulation disclaimer, "Built in California by Subodh", and keyboard hints.
-- Centered and stacked on mobile.
+- Persistent status bar: simulation state, org/watch, local-first store, simulated clock, keyboard hint, version.
+- The old marketing footer (credit line) was removed during the WATCHFLOOR redesign.
 
 **Lists and pagination**
 - Every table or card list is paged at 20 rows.

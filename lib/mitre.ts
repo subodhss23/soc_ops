@@ -8,20 +8,20 @@ export interface Tactic {
 }
 
 export const TACTICS: Tactic[] = [
-  { id: "TA0043", short: "RECON", name: "Reconnaissance", color: "#9e9a89" },
-  { id: "TA0042", short: "RESDEV", name: "Resource Development", color: "#7e9d83" },
-  { id: "TA0001", short: "INITIAL", name: "Initial Access", color: "#d79a3b" },
-  { id: "TA0002", short: "EXEC", name: "Execution", color: "#c0523b" },
-  { id: "TA0003", short: "PERSIST", name: "Persistence", color: "#b0816f" },
-  { id: "TA0004", short: "PRIV", name: "Privilege Escalation", color: "#a9442e" },
-  { id: "TA0005", short: "EVASION", name: "Defense Evasion", color: "#9e9a89" },
-  { id: "TA0006", short: "CRED", name: "Credential Access", color: "#c0523b" },
-  { id: "TA0007", short: "DISC", name: "Discovery", color: "#7fa3a6" },
-  { id: "TA0008", short: "LATERAL", name: "Lateral Movement", color: "#b0816f" },
-  { id: "TA0009", short: "COLLECT", name: "Collection", color: "#7e9d83" },
-  { id: "TA0011", short: "C2", name: "Command and Control", color: "#7e9d83" },
-  { id: "TA0010", short: "EXFIL", name: "Exfiltration", color: "#7fa3a6" },
-  { id: "TA0040", short: "IMPACT", name: "Impact", color: "#a9442e" },
+  { id: "TA0043", short: "RECON", name: "Reconnaissance", color: "#7d8794" },
+  { id: "TA0042", short: "RESDEV", name: "Resource Development", color: "#6f8a7a" },
+  { id: "TA0001", short: "INITIAL", name: "Initial Access", color: "#b08a4e" },
+  { id: "TA0002", short: "EXEC", name: "Execution", color: "#c25a4d" },
+  { id: "TA0003", short: "PERSIST", name: "Persistence", color: "#a06f5c" },
+  { id: "TA0004", short: "PRIV", name: "Privilege Escalation", color: "#8e4f43" },
+  { id: "TA0005", short: "EVASION", name: "Defense Evasion", color: "#8d94a0" },
+  { id: "TA0006", short: "CRED", name: "Credential Access", color: "#d17a5e" },
+  { id: "TA0007", short: "DISC", name: "Discovery", color: "#6f8fa8" },
+  { id: "TA0008", short: "LATERAL", name: "Lateral Movement", color: "#9a7b5e" },
+  { id: "TA0009", short: "COLLECT", name: "Collection", color: "#5f8f7d" },
+  { id: "TA0011", short: "C2", name: "Command and Control", color: "#5d8f9a" },
+  { id: "TA0010", short: "EXFIL", name: "Exfiltration", color: "#6d7fa3" },
+  { id: "TA0040", short: "IMPACT", name: "Impact", color: "#b04a3e" },
 ];
 
 export interface Technique {
@@ -117,7 +117,7 @@ export function tacticFor(id: string): Tactic | undefined {
 }
 
 export function techniqueColor(id: string): string {
-  return tacticFor(id)?.color ?? "#9e9a89";
+  return tacticFor(id)?.color ?? "#7d8794";
 }
 
 export const TACTIC_BY_ID: Record<string, Tactic> = Object.fromEntries(

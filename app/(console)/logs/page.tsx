@@ -100,8 +100,8 @@ export default function LogsPage() {
 
       <div className="split-wide">
         <div>
-          <Panel title="Ingest volume" sub="Last 24 hours · all sources" icon="chart" actions={<div className="chart-legend"><span><span className="legend-dot" style={{ background: "#c0523b" }} />Critical</span><span><span className="legend-dot" style={{ background: "#d79a3b" }} />High</span><span><span className="legend-dot" style={{ background: "#7fa3a6" }} />Other</span></div>}>
-            <StackedBars data={volume} colors={["#c0523b", "#d79a3b", "#7fa3a6"]} height={100} />
+          <Panel title="Ingest volume" sub="Last 24 hours · all sources" icon="chart" actions={<div className="chart-legend"><span><span className="legend-dot" style={{ background: "var(--danger)" }} />Critical</span><span><span className="legend-dot" style={{ background: "var(--warn)" }} />High</span><span><span className="legend-dot" style={{ background: "var(--info)" }} />Other</span></div>}>
+            <StackedBars data={volume} colors={["var(--danger)", "var(--warn)", "var(--info)"]} height={100} />
           </Panel>
 
           <div className="filter-bar" style={{ borderBottom: "1px solid var(--line)", borderRadius: 12, margin: "10px 0" }}>

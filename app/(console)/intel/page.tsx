@@ -140,7 +140,7 @@ export default function IntelPage() {
           <Panel title="Campaigns" sub="Tracked actors in this dataset" icon="users" flush>
             <div style={{ padding: 8 }}>
               {actors.slice(0, 6).map(([actor, count]) => (
-                <div key={actor} className="row between" style={{ padding: "7px 6px", borderBottom: "1px solid rgba(126,180,200,.06)" }}>
+                <div key={actor} className="row between" style={{ padding: "7px 6px", borderBottom: "1px solid var(--line)" }}>
                   <span className="row" style={{ gap: 7 }}><span className="mini-avatar">{actor.slice(0, 2).toUpperCase()}</span><span className="small">{actor}</span></span>
                   <Badge>{count}</Badge>
                 </div>

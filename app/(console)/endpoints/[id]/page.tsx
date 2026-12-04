@@ -319,7 +319,7 @@ export default function EndpointDetailPage() {
                 <Panel title="Exposure" sub="Prioritized by exploitability" icon="bug" flush actions={<Link href="/vulnerabilities" className="btn xs ghost">All CVEs</Link>}>
                   <div style={{ padding: 8 }}>
                     {endpointVulns.slice().sort((a, b) => b.epss - a.epss).slice(0, 5).map((vuln) => (
-                      <Link key={vuln.id} href="/vulnerabilities" className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid rgba(126,180,200,.06)", color: "inherit" }}>
+                      <Link key={vuln.id} href="/vulnerabilities" className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid var(--line)", color: "inherit" }}>
                         <div style={{ minWidth: 0 }}>
                           <div className="mono tiny" style={{ color: "var(--text)" }}>{vuln.id}</div>
                           <div className="truncate tiny faint" style={{ maxWidth: 380 }}>{vuln.title}</div>
@@ -353,7 +353,7 @@ export default function EndpointDetailPage() {
                 <Panel title="Linked incidents" icon="siren" flush>
                   <div style={{ padding: 10 }}>
                     {endpointIncidents.length === 0 ? <div className="small faint">No incidents include this host.</div> : endpointIncidents.map((incident) => (
-                      <Link key={incident.id} href={`/incidents/${incident.id}`} className="row between" style={{ padding: "8px 4px", color: "inherit", borderBottom: "1px solid rgba(126,180,200,.06)" }}>
+                      <Link key={incident.id} href={`/incidents/${incident.id}`} className="row between" style={{ padding: "8px 4px", color: "inherit", borderBottom: "1px solid var(--line)" }}>
                         <div style={{ minWidth: 0 }}>
                           <div className="small strong truncate">{incident.title}</div>
                           <div className="mono tiny faint">{incident.id} · {incident.status}</div>
@@ -367,7 +367,7 @@ export default function EndpointDetailPage() {
                 <Panel title="Response history" icon="zap" flush>
                   <div style={{ padding: 10 }}>
                     {endpointActions.length === 0 ? <div className="small faint">No response actions on this host.</div> : endpointActions.slice(0, 5).map((action) => (
-                      <div key={action.id} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid rgba(126,180,200,.06)" }}>
+                      <div key={action.id} className="row between" style={{ padding: "7px 4px", borderBottom: "1px solid var(--line)" }}>
                         <div style={{ minWidth: 0 }}>
                           <div className="small">{action.type}</div>
                           <div className="mono tiny faint">{formatDateTime(action.requestedAt)} · {action.requestedBy}</div>
@@ -417,7 +417,7 @@ export default function EndpointDetailPage() {
                         {processStates[selectedProcess.id] ? <Badge tone="warn">{processStates[selectedProcess.id]}</Badge> : null}
                       </div>
                       <div className="cmdline" style={{ marginBottom: 8 }}>{selectedProcess.commandLine}</div>
-                      {selectedProcess.decodedCommand ? <div className="cmdline" style={{ color: "#ffd7a1", marginBottom: 8 }}>{selectedProcess.decodedCommand}</div> : null}
+                      {selectedProcess.decodedCommand ? <div className="cmdline" style={{ color: "var(--code)", marginBottom: 8 }}>{selectedProcess.decodedCommand}</div> : null}
                       <p className="small muted" style={{ lineHeight: 1.6 }}>{selectedProcess.explanation}</p>
                       <div className="divider" />
                       <div className="section-title">Parent chain</div>

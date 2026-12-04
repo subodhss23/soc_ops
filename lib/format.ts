@@ -120,11 +120,11 @@ export const SEVERITY_LABEL: Record<Severity, string> = {
 };
 
 export const SEVERITY_COLOR: Record<Severity, string> = {
-  critical: "#c0523b",
-  high: "#d79a3b",
-  medium: "#d79a3b",
-  low: "#7fa3a6",
-  info: "#9e9a89",
+  critical: "#e06155",
+  high: "#d5a13c",
+  medium: "#7d9bb5",
+  low: "#7d8794",
+  info: "#6d7782",
 };
 
 export const SOURCE_LABEL: Record<LogSource, string> = {
@@ -141,16 +141,16 @@ export const SOURCE_LABEL: Record<LogSource, string> = {
 };
 
 export const SOURCE_COLOR: Record<LogSource, string> = {
-  edr: "#d79a3b",
-  identity: "#b0816f",
-  email: "#d79a3b",
-  network: "#7fa3a6",
-  cloud: "#7e9d83",
-  siem: "#7fa3a6",
-  dns: "#7fa3a6",
-  firewall: "#b0816f",
-  vulnerability: "#d79a3b",
-  ai: "#b0816f",
+  edr: "#8fa3b8",
+  identity: "#a08f86",
+  email: "#c08b6d",
+  network: "#6f8fa8",
+  cloud: "#7fa58c",
+  siem: "#7d8b9b",
+  dns: "#6ca3a0",
+  firewall: "#b06f5f",
+  vulnerability: "#c2a25f",
+  ai: "#a4948a",
 };
 
 export const STATUS_LABEL: Record<AlertStatus, string> = {
